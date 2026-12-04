@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Solitaire Synth: Klondike</title>
+    <script type="module" crossorigin src="./assets/index-CSyTHvX7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DDDiToR-.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="hud" aria-label="Solitaire HUD">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">♠</span>
+          <span class="title">SOLITAIRE SYNTH</span>
+          <span id="mode-pill" class="pill pill-mode">DRAW 1</span>
+          <span id="storage-pill" class="pill pill-warn hidden" role="status">Save Disabled</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="lbl">SCORE</span><span id="hud-score" class="val gold">0</span></div>
+          <div class="stat"><span class="lbl">MOVES</span><span id="hud-moves" class="val">0</span></div>
+          <div class="stat"><span class="lbl">TIME</span><span id="hud-time" class="val accent">00:00</span></div>
+          <div class="stat hide-sm"><span class="lbl">WINS</span><span id="hud-wins" class="val">0</span></div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-undo" class="btn" type="button" disabled>Undo</button>
+          <button id="btn-hint" class="btn" type="button">Hint</button>
+          <button id="btn-auto" class="btn btn-auto hidden" type="button">Auto-Finish</button>
+          <button id="btn-sound" class="btn" type="button">Sound: On</button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-new" class="btn" type="button">New</button>
+        </div>
+      </header>
+
+      <main class="board-wrap" id="board-wrap">
+        <div class="board" id="board">
+          <div class="top-row">
+            <div class="deck-group">
+              <div id="pile-stock" class="slot slot-stock" data-pile="stock" role="button" aria-label="Draw from stock"></div>
+              <div id="pile-waste" class="slot slot-waste" data-pile="waste"></div>
+            </div>
+            <div class="foundations">
+              <div id="pile-f0" class="slot slot-foundation" data-pile="foundation" data-index="0" data-suit="♠"></div>
+              <div id="pile-f1" class="slot slot-foundation" data-pile="foundation" data-index="1" data-suit="♥"></div>
+              <div id="pile-f2" class="slot slot-foundation" data-pile="foundation" data-index="2" data-suit="♦"></div>
+              <div id="pile-f3" class="slot slot-foundation" data-pile="foundation" data-index="3" data-suit="♣"></div>
+            </div>
+          </div>
+
+          <div class="tableau-row" id="tableau-row">
+            <div id="pile-t0" class="tableau-col" data-pile="tableau" data-index="0"></div>
+            <div id="pile-t1" class="tableau-col" data-pile="tableau" data-index="1"></div>
+            <div id="pile-t2" class="tableau-col" data-pile="tableau" data-index="2"></div>
+            <div id="pile-t3" class="tableau-col" data-pile="tableau" data-index="3"></div>
+            <div id="pile-t4" class="tableau-col" data-pile="tableau" data-index="4"></div>
+            <div id="pile-t5" class="tableau-col" data-pile="tableau" data-index="5"></div>
+            <div id="pile-t6" class="tableau-col" data-pile="tableau" data-index="6"></div>
+          </div>
+        </div>
+
+        <div id="drag-layer" class="drag-layer" aria-hidden="true"></div>
+        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+        <!-- Start / Deal Picker Overlay -->
+        <div id="overlay-start" class="overlay">
+          <div class="card-modal">
+            <div class="kicker">NEON FORGE ARCADE</div>
+            <h1>SOLITAIRE SYNTH: KLONDIKE</h1>
+            <p class="desc">
+              Classic Klondike Solitaire with <strong>guaranteed winnable deals</strong>, 1-tap smart moves, smooth drag &amp; drop, unlimited undo, and instant Auto-Finish.
+            </p>
+            <div class="mode-picker" role="group" aria-label="Choose Draw Mode">
+              <button class="mode-chip active" data-draw="1" type="button">Draw 1 (Classic)</button>
+              <button class="mode-chip" data-draw="3" type="button">Draw 3 (Challenge)</button>
+            </div>
+            <div class="hint-row">
+              <span><strong>Click / Tap</strong> Smart Move</span>
+              <span><strong>Drag</strong> Stack Cards</span>
+              <span><strong>Z</strong> Undo · <strong>H</strong> Hint</span>
+            </div>
+            <div class="btn-row">
+              <button id="btn-play" class="btn-primary" type="button">DEAL WINNING HAND</button>
+              <button id="btn-daily" class="btn-secondary" type="button">DAILY DEAL</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="overlay-pause" class="overlay hidden">
+          <div class="card-modal card-sm">
+            <div class="kicker">GAME PAUSED</div>
+            <h2>PAUSED</h2>
+            <div class="btn-row">
+              <button id="btn-resume" class="btn-primary" type="button">RESUME</button>
+              <button id="btn-restart-deal" class="btn-secondary" type="button">RESTART DEAL</button>
+              <button id="btn-menu" class="btn-secondary" type="button">DEAL MENU</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Victory Overlay -->
+        <div id="overlay-finish" class="overlay hidden">
+          <div class="card-modal card-sm">
+            <div id="finish-kicker" class="kicker">SOLITAIRE COMPLETE!</div>
+            <h2 id="finish-title">VICTORY!</h2>
+            <div class="summary-grid">
+              <div class="sum-cell"><span class="lbl">SCORE</span><span id="sum-score" class="val gold">0</span></div>
+              <div class="sum-cell"><span class="lbl">TIME</span><span id="sum-time" class="val accent">00:00</span></div>
+              <div class="sum-cell"><span class="lbl">MOVES</span><span id="sum-moves" class="val">0</span></div>
+              <div class="sum-cell"><span class="lbl">BEST SCORE</span><span id="sum-best" class="val gold">0</span></div>
+            </div>
+            <div class="btn-row">
+              <button id="btn-win-new" class="btn-primary" type="button">NEXT WINNING DEAL</button>
+              <button id="btn-win-menu" class="btn-secondary" type="button">MODES</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
