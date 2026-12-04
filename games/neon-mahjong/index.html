@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Neon Mahjong: Tile Match</title>
+    <script type="module" crossorigin src="./assets/index-CmTIZNO5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-73_d4p_U.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="hud" aria-label="Mahjong HUD">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">❖</span>
+          <span class="title">NEON MAHJONG</span>
+          <span id="layout-pill" class="pill pill-mode">TURTLE</span>
+          <span id="storage-pill" class="pill pill-warn hidden" role="status">Save Disabled</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="lbl">SCORE</span><span id="hud-score" class="val gold">0</span></div>
+          <div class="stat"><span class="lbl">TILES</span><span id="hud-tiles" class="val">72</span></div>
+          <div class="stat"><span class="lbl">PAIRS</span><span id="hud-pairs" class="val accent">0</span></div>
+          <div class="stat"><span class="lbl">TIME</span><span id="hud-time" class="val">00:00</span></div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-undo" class="btn" type="button" disabled>Undo</button>
+          <button id="btn-hint" class="btn" type="button">Hint</button>
+          <button id="btn-shuffle" class="btn" type="button">Shuffle</button>
+          <button id="btn-sound" class="btn" type="button">Sound: On</button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-new" class="btn" type="button">New</button>
+        </div>
+      </header>
+
+      <main class="stage-wrap" id="stage-wrap">
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="game-canvas" aria-label="Neon Mahjong Tile Match board"></canvas>
+
+          <div id="combo-badge" class="combo-badge hidden" aria-hidden="true">COMBO x2</div>
+
+          <div id="deadlock-bar" class="deadlock-bar hidden" role="alert">
+            <span>No matching pairs open!</span>
+            <button id="btn-deadlock-shuffle" class="btn-shuffle-cta" type="button">SHUFFLE SOLVABLE (-50)</button>
+          </div>
+
+          <!-- Start / Layout Picker Overlay -->
+          <div id="overlay-start" class="overlay">
+            <div class="card-modal">
+              <div class="kicker">NEON FORGE ARCADE</div>
+              <h1>NEON MAHJONG: TILE MATCH</h1>
+              <p class="desc">
+                Match pairs of free ivory &amp; jade tiles (open on the left or right with nothing on top). Every board is <strong>guaranteed 100% solvable</strong>!
+              </p>
+              <div class="layout-picker" role="group" aria-label="Select Board Layout">
+                <button class="layout-chip active" data-layout="0" type="button">1. Classic Turtle (72)</button>
+                <button class="layout-chip" data-layout="1" type="button">2. Twin Pagodas (72)</button>
+                <button class="layout-chip" data-layout="2" type="button">3. Lotus Arena (84)</button>
+              </div>
+              <div class="hint-row">
+                <span><strong>Click / Tap</strong> Match Free Pairs</span>
+                <span><strong>Fast Matches</strong> Build x5 Combo</span>
+                <span><strong>Z</strong> Undo · <strong>H</strong> Hint</span>
+              </div>
+              <div class="btn-row">
+                <button id="btn-play" class="btn-primary" type="button">PLAY SOLVABLE BOARD</button>
+                <button id="btn-daily" class="btn-secondary" type="button">DAILY BOARD</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="overlay hidden">
+            <div class="card-modal card-sm">
+              <div class="kicker">BOARD PAUSED</div>
+              <h2>PAUSED</h2>
+              <div class="btn-row">
+                <button id="btn-resume" class="btn-primary" type="button">RESUME</button>
+                <button id="btn-restart" class="btn-secondary" type="button">RESTART</button>
+                <button id="btn-menu" class="btn-secondary" type="button">LAYOUTS</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Victory Overlay -->
+          <div id="overlay-finish" class="overlay hidden">
+            <div class="card-modal card-sm">
+              <div id="finish-kicker" class="kicker">BOARD CLEARED!</div>
+              <h2 id="finish-title">VICTORY!</h2>
+              <div class="summary-grid">
+                <div class="sum-cell"><span class="lbl">SCORE</span><span id="sum-score" class="val gold">0</span></div>
+                <div class="sum-cell"><span class="lbl">TIME</span><span id="sum-time" class="val accent">00:00</span></div>
+                <div class="sum-cell"><span class="lbl">BEST SCORE</span><span id="sum-best" class="val gold">0</span></div>
+                <div class="sum-cell"><span class="lbl">WINS</span><span id="sum-wins" class="val">0</span></div>
+              </div>
+              <div class="btn-row">
+                <button id="btn-next-layout" class="btn-primary" type="button">NEXT LAYOUT</button>
+                <button id="btn-play-again" class="btn-secondary" type="button">NEW BOARD</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
