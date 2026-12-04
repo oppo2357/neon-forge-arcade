@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starward Swarm: Survivors</title>
+    <script type="module" crossorigin src="./assets/index-BqAPDX2H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLVv2Mog.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="hud-bar" aria-label="Game HUD">
+        <div class="hud-brand">
+          <span class="brand-hex" aria-hidden="true"></span>
+          <span class="brand-name">STARWARD SWARM</span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-pill"><span>TIME</span><strong id="time-val">00:00</strong></div>
+          <div class="hud-pill"><span>LV</span><strong id="lv-val" class="cyan">1</strong></div>
+          <div class="hud-pill"><span>KILLS</span><strong id="kills-val">0</strong></div>
+          <div class="hud-pill"><span>BEST</span><strong id="best-val" class="gold">00:00</strong></div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-mute" class="ctrl-btn" type="button" title="Toggle Sound (M)">Sound: On</button>
+          <button id="btn-pause" class="ctrl-btn" type="button" title="Pause (P)">Pause</button>
+          <button id="btn-restart" class="ctrl-btn" type="button" title="New Run (R)">Reset</button>
+        </div>
+      </header>
+
+      <div id="storage-pill" class="storage-pill hidden" role="status">Progress won't save</div>
+
+      <main class="stage-wrap">
+        <div class="canvas-frame">
+          <canvas id="game-canvas" tabindex="0" aria-label="Starward Swarm arena"></canvas>
+
+          <div class="xp-bar-wrap" aria-hidden="true">
+            <div id="xp-fill" class="xp-fill"></div>
+          </div>
+
+          <div id="hud-bottom-overlay" class="hud-bottom-overlay">
+            <div class="hp-group">
+              <span class="bar-label">HULL</span>
+              <div class="hp-track"><div id="hp-fill" class="hp-fill"></div></div>
+              <span id="hp-text" class="bar-val">100/100</span>
+            </div>
+            <button id="btn-dash" class="dash-btn" type="button" title="Phase Dash (Space / Shift)">
+              DASH <span id="dash-state">READY</span>
+            </button>
+          </div>
+
+          <div id="upgrade-strip" class="upgrade-strip" aria-label="Installed ship systems"></div>
+          <div id="control-cue" class="control-cue">WASD / Drag anywhere to pilot · Auto-fires · Space / Dash to evade</div>
+          <div id="boss-banner" class="boss-banner hidden" aria-live="polite">⚠ DREADNOUGHT DETECTED ⚠</div>
+        </div>
+      </main>
+    </div>
+
+    <div id="overlay-levelup" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lvup-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-kicker">SYSTEM LEVEL UP</div>
+        <h2 id="lvup-title" class="modal-title">Install Combat Module</h2>
+        <p class="modal-desc">Choose 1 upgrade (keys 1 / 2 / 3 or tap):</p>
+        <div id="lvup-choices" class="choice-grid"></div>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card">
+        <div id="pause-kicker" class="modal-kicker">PAUSED</div>
+        <h2 id="pause-title" class="modal-title">Tactical Hold</h2>
+        <p id="pause-desc" class="modal-desc">Move with WASD/Arrows or drag anywhere on screen · Weapons fire automatically · Space/Shift for invulnerable Phase Dash.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+          <button id="btn-pause-restart" class="secondary-btn" type="button">New Run</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+      <div class="modal-card">
+        <div class="modal-kicker">HULL BREACHED</div>
+        <h2 id="go-title" class="modal-title">Swarm Overrun</h2>
+        <div class="go-grid">
+          <div class="go-stat"><span>SURVIVED</span><strong id="go-time">00:00</strong></div>
+          <div class="go-stat"><span>KILLS</span><strong id="go-kills" class="cyan">0</strong></div>
+          <div class="go-stat"><span>BEST TIME</span><strong id="go-best" class="gold">00:00</strong></div>
+        </div>
+        <div id="go-new-best" class="new-best-badge hidden">★ NEW SURVIVAL RECORD ★</div>
+        <div class="modal-actions">
+          <button id="btn-play-again" class="primary-btn" type="button">Deploy Again</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
