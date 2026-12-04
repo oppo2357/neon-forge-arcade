@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Forge Bastion — Merge Tower Defense</title>
+    <script type="module" crossorigin src="./assets/index-C0_hmtbK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAnulu91.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="hud-top">
+        <div class="hud-group">
+          <div class="stat-pill gold" title="Gold"><span class="lbl">GOLD</span><strong id="val-gold">0</strong></div>
+          <div class="stat-pill wave" title="Current Wave"><span class="lbl">WAVE</span><strong id="val-wave">1</strong></div>
+          <div class="stat-pill core" title="Bastion Core HP"><span class="lbl">CORE</span><strong id="val-core">10/10</strong></div>
+          <div class="stat-pill bp" title="Prestige Blueprints"><span class="lbl">BP</span><strong id="val-bp">0</strong></div>
+        </div>
+        <div class="hud-group hud-actions">
+          <span id="save-warn" class="warn-pill hidden">Progress won't save</span>
+          <button id="btn-speed" class="ctl-btn" type="button" title="Toggle Game Speed (S)">1x</button>
+          <button id="btn-workshop" class="ctl-btn" type="button" title="Workshop Upgrades">Workshop</button>
+          <button id="btn-prestige" class="ctl-btn accent hidden" type="button" title="Prestige Reset">Prestige</button>
+          <button id="btn-mute" class="ctl-btn" type="button" title="Toggle Audio (M)">SFX On</button>
+          <button id="btn-pause" class="ctl-btn" type="button" title="Pause / Resume (Space)">Pause</button>
+        </div>
+      </header>
+
+      <main id="stage-wrap">
+        <canvas id="game-canvas" aria-label="Forge Bastion Game Board"></canvas>
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      </main>
+
+      <footer id="hud-bottom">
+        <button id="btn-forge" class="act-btn primary" type="button">
+          <span class="act-title">FORGE TURRET</span>
+          <span id="lbl-forge-cost" class="act-sub">18g</span>
+        </button>
+        <button id="btn-next-wave" class="act-btn wave-btn" type="button">
+          <span class="act-title">SEND WAVE</span>
+          <span id="lbl-wave-bonus" class="act-sub">+10g</span>
+        </button>
+        <button id="btn-autoforge" class="act-btn toggle-btn" type="button">
+          <span class="act-title">AUTO-FORGE</span>
+          <span id="lbl-autoforge" class="act-sub">Wave 6</span>
+        </button>
+        <button id="btn-salvage" class="act-btn danger" type="button" disabled>
+          <span class="act-title">SALVAGE</span>
+          <span id="lbl-salvage" class="act-sub">Select</span>
+        </button>
+      </footer>
+
+      <div id="modal-backdrop" class="modal-backdrop hidden">
+        <div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div>
+      </div>
+    </div>
+  </body>
+</html>

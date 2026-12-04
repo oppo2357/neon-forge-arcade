@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>DEEP DRILL TYCOON</title>
+    <script type="module" crossorigin src="./assets/index-T5SnZBwt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ao1If7iw.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="pill gold-pill" title="Gold">
+            <span class="pill-icon">◆</span>
+            <span id="hud-gold">0</span>
+          </div>
+          <div class="pill gps-pill" title="Gold per second">
+            <span id="hud-gps">+0/s</span>
+          </div>
+          <div class="pill depth-pill" title="Current Depth">
+            <span class="pill-label">DEPTH</span>
+            <span id="hud-depth">0m</span>
+          </div>
+          <div class="pill stratum-pill" id="hud-stratum">TOPSOIL</div>
+          <div class="pill prestige-pill" id="hud-cores-pill" style="display:none;" title="Magma Cores (+25% value each)">
+            <span class="pill-icon">✦</span>
+            <span id="hud-cores">0</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div id="storage-warn" class="pill warn-pill" style="display:none;">Progress won't save</div>
+          <button id="btn-overdrive" class="hud-btn overdrive-btn" title="Overdrive Drill Boost (Space)">
+            <span id="overdrive-label">⚡ OVERDRIVE</span>
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" title="Toggle Audio (M)" aria-label="Toggle Audio">🔊</button>
+          <button id="btn-reset" class="hud-btn icon-btn" title="Reset Save" aria-label="Reset Save">↺</button>
+        </div>
+      </header>
+
+      <!-- Right Upgrade Dock (Responsive on desktop/landscape mobile) -->
+      <aside id="upgrade-dock">
+        <div class="dock-header">
+          <span class="dock-title">RIG UPGRADES</span>
+          <span class="dock-sub" id="hud-cargo">CARGO 0/12</span>
+        </div>
+        <div class="dock-list" id="upgrade-list">
+          <button class="upg-card" data-upg="drillPower" id="upg-drillPower">
+            <div class="upg-top">
+              <span class="upg-name">⛏ Drill Bit</span>
+              <span class="upg-lv" id="lv-drillPower">Lv.1</span>
+            </div>
+            <div class="upg-desc" id="desc-drillPower">Tap & auto bite power</div>
+            <div class="upg-cost" id="cost-drillPower">15</div>
+          </button>
+
+          <button class="upg-card" data-upg="autoRig" id="upg-autoRig">
+            <div class="upg-top">
+              <span class="upg-name">⚙ Auto-Drill RPM</span>
+              <span class="upg-lv" id="lv-autoRig">Lv.1</span>
+            </div>
+            <div class="upg-desc" id="desc-autoRig">Faster continuous boring</div>
+            <div class="upg-cost" id="cost-autoRig">25</div>
+          </button>
+
+          <button class="upg-card" data-upg="hauler" id="upg-hauler">
+            <div class="upg-top">
+              <span class="upg-name">🚂 Ore Elevator</span>
+              <span class="upg-lv" id="lv-hauler">Lv.1</span>
+            </div>
+            <div class="upg-desc" id="desc-hauler">Bigger cargo & faster haul</div>
+            <div class="upg-cost" id="cost-hauler">35</div>
+          </button>
+
+          <button class="upg-card" data-upg="smelter" id="upg-smelter">
+            <div class="upg-top">
+              <span class="upg-name">🔥 Turbo Smelter</span>
+              <span class="upg-lv" id="lv-smelter">Lv.1</span>
+            </div>
+            <div class="upg-desc" id="desc-smelter">+35% ore ingot payout</div>
+            <div class="upg-cost" id="cost-smelter">50</div>
+          </button>
+
+          <button class="upg-card" data-upg="drones" id="upg-drones">
+            <div class="upg-top">
+              <span class="upg-name">🛸 Laser Drones</span>
+              <span class="upg-lv" id="lv-drones">Lv.0</span>
+            </div>
+            <div class="upg-desc" id="desc-drones">Auto-mine rich side veins</div>
+            <div class="upg-cost" id="cost-drones">140</div>
+          </button>
+
+          <button class="upg-card prestige-card" id="btn-prestige" style="display:none;">
+            <div class="upg-top">
+              <span class="upg-name">🌋 CORE PRESTIGE</span>
+              <span class="upg-lv" id="prestige-gain">+1 Core</span>
+            </div>
+            <div class="upg-desc">Reset depth for permanent +25% gold/core</div>
+            <div class="upg-cost" id="prestige-req">Reach 100m</div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Bottom Quick Action Strip -->
+      <footer id="hud-bottom">
+        <div class="hint-text" id="hint-text">Click / Tap shaft to SUPER-DRILL • Hit glowing veins for 3x crit!</div>
+        <div class="milestone-wrap">
+          <div class="milestone-label" id="milestone-label">Next Stratum: Copper Vein (15m)</div>
+          <div class="milestone-bar"><div class="milestone-fill" id="milestone-fill"></div></div>
+        </div>
+      </footer>
+
+      <!-- Offline Earnings Modal -->
+      <div id="modal-offline" class="modal-backdrop" style="display:none;">
+        <div class="modal-card">
+          <div class="modal-badge">OFFLINE SMELTER REPORT</div>
+          <h2 class="modal-title">Welcome Back, Chief!</h2>
+          <p class="modal-body" id="offline-body">Your auto-rig kept boring while you were away.</p>
+          <div class="modal-reward" id="offline-reward">+0 Gold</div>
+          <button id="btn-claim-offline" class="modal-cta">COLLECT INGOTS</button>
+        </div>
+      </div>
+
+      <!-- Reset Confirm Modal -->
+      <div id="modal-reset" class="modal-backdrop" style="display:none;">
+        <div class="modal-card">
+          <div class="modal-badge warn">CONFIRM RESET</div>
+          <h2 class="modal-title">Reset All Progress?</h2>
+          <p class="modal-body">This wipes depth, upgrades, gold, and Magma Cores.</p>
+          <div class="modal-actions">
+            <button id="btn-cancel-reset" class="modal-btn secondary">Cancel</button>
+            <button id="btn-confirm-reset" class="modal-btn danger">Reset Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

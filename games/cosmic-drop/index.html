@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Drop: Planet Merge</title>
+    <script type="module" crossorigin src="./assets/index-Boj9bMDM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dt9F93qA.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="panel panel-left" aria-label="Game stats and next planet">
+        <div class="brand-header">
+          <div class="brand-kicker">OBSERVATORY</div>
+          <h1 class="brand-title">COSMIC DROP</h1>
+        </div>
+
+        <div class="score-grid">
+          <div class="stat-card">
+            <span class="stat-label">SCORE</span>
+            <span id="score-val" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">BEST</span>
+            <span id="best-val" class="stat-value accent-gold">0</span>
+          </div>
+        </div>
+
+        <div class="next-card">
+          <div class="card-row">
+            <span class="stat-label">NEXT ORB</span>
+            <span id="next-name" class="pill-tag">Comet</span>
+          </div>
+          <canvas id="next-canvas" width="144" height="144" aria-label="Next planet preview"></canvas>
+        </div>
+
+        <div class="ability-card">
+          <div class="card-row">
+            <span class="stat-label">STAR CHARGE</span>
+            <span id="charge-val" class="charge-pct">0%</span>
+          </div>
+          <div class="charge-track" aria-hidden="true">
+            <div id="charge-fill" class="charge-fill"></div>
+          </div>
+          <div class="ability-buttons">
+            <button id="btn-shake" class="ability-btn" type="button" disabled title="Nudge all planets (Key 1)">
+              <span class="ab-key">1</span>
+              <span class="ab-name">Shake</span>
+              <span class="ab-cost">50%</span>
+            </button>
+            <button id="btn-zap" class="ability-btn" type="button" disabled title="Vaporize small orb (Key 2)">
+              <span class="ab-key">2</span>
+              <span class="ab-name">Zap</span>
+              <span class="ab-cost">100%</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="stage-wrap">
+        <div class="mobile-hud" aria-label="Compact mobile status">
+          <div class="m-top-row">
+            <div class="m-stat"><span>SCORE</span><strong id="m-score-val">0</strong></div>
+            <div class="m-stat"><span>BEST</span><strong id="m-best-val" class="accent-gold">0</strong></div>
+            <div class="m-next">
+              <span>NEXT</span>
+              <canvas id="m-next-canvas" width="76" height="76" aria-label="Next planet preview"></canvas>
+            </div>
+            <div class="m-actions">
+              <button id="m-btn-shake" class="icon-btn" type="button" disabled title="Gravity Shake (50%)">⚡</button>
+              <button id="m-btn-zap" class="icon-btn" type="button" disabled title="Meteor Zap (100%)">✦</button>
+              <button id="m-btn-mute" class="icon-btn" type="button" title="Toggle Sound">🔊</button>
+              <button id="m-btn-pause" class="icon-btn" type="button" title="Pause">❚❚</button>
+            </div>
+          </div>
+          <div class="m-charge-row">
+            <span class="m-charge-label">CHARGE</span>
+            <div class="charge-track m-charge-track" aria-hidden="true">
+              <div id="m-charge-fill" class="charge-fill"></div>
+            </div>
+            <span id="m-charge-val" class="charge-pct">0%</span>
+          </div>
+        </div>
+
+        <div id="storage-pill" class="storage-pill hidden" role="status">Progress won't save</div>
+
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="game-canvas" aria-label="Cosmic Drop playfield"></canvas>
+          <div id="combo-banner" class="combo-banner hidden" aria-live="polite"></div>
+          <div id="cap-banner" class="cap-banner hidden" role="status">Chamber at capacity — use Shake or Zap!</div>
+          <div id="zap-banner" class="zap-banner hidden" role="status">
+            Tap any small orb (Comet–Mars) to vaporize · Tap Zap or press Esc to cancel
+          </div>
+        </div>
+      </main>
+
+      <aside class="panel panel-right" aria-label="Evolution chart and controls">
+        <div class="controls-row">
+          <button id="btn-mute" class="ctrl-btn" type="button" title="Toggle Sound (M)">Sound: On</button>
+          <button id="btn-pause" class="ctrl-btn" type="button" title="Pause (P)">Pause</button>
+          <button id="btn-restart" class="ctrl-btn" type="button" title="New Run (R)">Reset</button>
+        </div>
+
+        <div class="evo-card">
+          <div class="card-row">
+            <span class="stat-label">EVOLUTION</span>
+            <span id="peak-tier-label" class="pill-tag">Comet</span>
+          </div>
+          <canvas id="evo-canvas" width="328" height="328" aria-label="Planet evolution order"></canvas>
+        </div>
+
+        <div class="milestone-card">
+          <div class="stat-label">MILESTONES</div>
+          <ul id="milestone-list" class="milestone-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <div id="overlay-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card">
+        <div class="modal-kicker">PAUSED</div>
+        <h2 id="pause-title" class="modal-title">Orbital Hold</h2>
+        <p class="modal-desc">Drag or A/D to aim · Release or Space to drop · Merge matching planets toward the Sun.</p>
+        <div class="pause-summary">
+          <div class="go-stat">
+            <span>PEAK ORB</span>
+            <strong id="pause-peak">Comet</strong>
+          </div>
+          <div class="go-stat">
+            <span>MILESTONES</span>
+            <strong id="pause-milestones" class="accent-gold">0 / 5</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+          <button id="btn-pause-restart" class="secondary-btn" type="button">New Run</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="modal-card">
+        <div id="go-kicker" class="modal-kicker">ORBIT OVERFLOW</div>
+        <h2 id="gameover-title" class="modal-title">Chamber Full</h2>
+        <div class="gameover-stats">
+          <div class="go-stat">
+            <span>FINAL SCORE</span>
+            <strong id="go-score">0</strong>
+          </div>
+          <div class="go-stat">
+            <span>BEST SCORE</span>
+            <strong id="go-best" class="accent-gold">0</strong>
+          </div>
+          <div class="go-stat">
+            <span>PEAK ORB</span>
+            <strong id="go-peak">Comet</strong>
+          </div>
+        </div>
+        <div id="go-new-best" class="new-best-badge hidden">★ NEW OBSERVATORY RECORD ★</div>
+        <div class="modal-actions">
+          <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

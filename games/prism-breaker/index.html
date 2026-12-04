@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prism Breaker: Overdrive</title>
+    <script type="module" crossorigin src="./assets/index-C5QAd_VE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyZ4F4aO.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="hud-bar" aria-label="Game HUD">
+        <div class="hud-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">PRISM BREAKER</span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-pill"><span>WAVE</span><strong id="wave-val">1</strong></div>
+          <div class="hud-pill"><span>SCORE</span><strong id="score-val">0</strong></div>
+          <div class="hud-pill"><span>BEST</span><strong id="best-val" class="gold">0</strong></div>
+          <div class="hud-pill"><span>LIVES</span><strong id="lives-val" class="coral">♥♥♥</strong></div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-mute" class="ctrl-btn" type="button" title="Toggle Sound (M)">Sound: On</button>
+          <button id="btn-pause" class="ctrl-btn" type="button" title="Pause (P)">Pause</button>
+          <button id="btn-restart" class="ctrl-btn" type="button" title="New Run (R)">Reset</button>
+        </div>
+      </header>
+
+      <div id="storage-pill" class="storage-pill hidden" role="status">Progress won't save</div>
+
+      <main class="stage-wrap">
+        <div class="canvas-frame">
+          <canvas id="game-canvas" tabindex="0" aria-label="Prism Breaker playfield"></canvas>
+          <div id="perk-strip" class="perk-strip" aria-label="Active overdrive perks"></div>
+          <div id="launch-cue" class="launch-cue" aria-live="polite">Drag or A/D to aim · Tap or Space to launch</div>
+          <div id="banner-toast" class="banner-toast hidden" aria-live="polite"></div>
+        </div>
+      </main>
+    </div>
+
+    <div id="overlay-perk" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="perk-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-kicker">WAVE CLEARED</div>
+        <h2 id="perk-title" class="modal-title">Choose Overdrive Module</h2>
+        <p class="modal-desc">Install 1 permanent upgrade for this run (keys 1 / 2 / 3 or tap):</p>
+        <div id="perk-choices" class="perk-choices"></div>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card">
+        <div id="pause-kicker" class="modal-kicker">PAUSED</div>
+        <h2 id="pause-title" class="modal-title">Prism Hold</h2>
+        <p id="pause-desc" class="modal-desc">Move cursor, drag, or press A/D to steer · Tap or Space to launch · Stack overdrive perks every wave.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+          <button id="btn-pause-restart" class="secondary-btn" type="button">New Run</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="modal-card">
+        <div class="modal-kicker">SHIELD DEPLETED</div>
+        <h2 id="gameover-title" class="modal-title">Run Complete</h2>
+        <div class="go-grid">
+          <div class="go-stat"><span>FINAL SCORE</span><strong id="go-score">0</strong></div>
+          <div class="go-stat"><span>BEST SCORE</span><strong id="go-best" class="gold">0</strong></div>
+          <div class="go-stat"><span>WAVE REACHED</span><strong id="go-wave">1</strong></div>
+        </div>
+        <div id="go-new-best" class="new-best-badge hidden">★ NEW HIGH SCORE ★</div>
+        <div class="modal-actions">
+          <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
