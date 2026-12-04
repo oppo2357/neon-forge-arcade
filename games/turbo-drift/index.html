@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Turbo Drift: Neon Apex</title>
+    <script type="module" crossorigin src="./assets/index-CPcdpDxg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-qCuTvtkS.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="hud" aria-label="Race HUD">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="title">TURBO DRIFT</span>
+          <span id="storage-pill" class="pill pill-warn hidden" role="status">Save Disabled</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="lbl">POS</span><span id="hud-pos" class="val accent">1/4</span></div>
+          <div class="stat"><span class="lbl">LAP</span><span id="hud-lap" class="val">1/3</span></div>
+          <div class="stat"><span class="lbl">TIME</span><span id="hud-time" class="val">00:00.0</span></div>
+          <div class="stat"><span class="lbl">DRIFT</span><span id="hud-drift" class="val gold">0</span></div>
+          <div class="stat hide-sm"><span class="lbl">BEST</span><span id="hud-best" class="val">--:--.-</span></div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-sound" class="btn" type="button">Sound: On</button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-reset" class="btn" type="button">Reset</button>
+        </div>
+      </header>
+
+      <main class="stage-wrap" id="stage-wrap">
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="game-canvas" aria-label="Turbo Drift Neon Apex racing arena"></canvas>
+
+          <div class="hud-bottom" aria-hidden="true">
+            <div class="speed-box">
+              <span id="hud-speed" class="speed-num">0</span>
+              <span class="speed-unit">KM/H</span>
+            </div>
+            <div class="boost-wrap">
+              <div class="boost-top">
+                <span id="hud-drift-badge" class="drift-badge">APEX BOOST</span>
+                <span id="hud-track-name" class="track-name">NEON CIRCUIT</span>
+              </div>
+              <div class="boost-track">
+                <div id="hud-boost-fill" class="boost-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Touch controls shown for coarse pointers / small screens -->
+          <div class="touch-bar" id="touch-bar">
+            <div class="touch-left-group">
+              <button id="touch-left" class="touch-btn" type="button" aria-label="Steer Left">◀</button>
+              <button id="touch-right" class="touch-btn" type="button" aria-label="Steer Right">▶</button>
+            </div>
+            <button id="touch-drift" class="touch-btn touch-drift" type="button" aria-label="Drift and Boost">DRIFT</button>
+          </div>
+
+          <!-- Start / Circuit Select Overlay -->
+          <div id="overlay-start" class="overlay">
+            <div class="card">
+              <div class="kicker">NEON FORGE ARCADE</div>
+              <h1>TURBO DRIFT: NEON APEX</h1>
+              <p class="desc">
+                Powerslide neon corners to charge <strong>Apex Boost</strong>, chain drift multipliers, and beat 3 rival racers across 3 laps.
+              </p>
+              <div class="track-picker" id="track-picker" role="group" aria-label="Select Circuit">
+                <button class="track-chip active" data-track="0" type="button">1. Neon Circuit</button>
+                <button class="track-chip" data-track="1" type="button">2. Hairpin Docks</button>
+                <button class="track-chip" data-track="2" type="button">3. Cyber Canyon</button>
+              </div>
+              <div class="hint-row">
+                <span><strong>WASD / Arrows</strong> Drive</span>
+                <span><strong>Space / Shift</strong> Drift → Release for Boost</span>
+              </div>
+              <button id="btn-play" class="btn-primary" type="button">RACE NOW</button>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="overlay hidden">
+            <div class="card card-sm">
+              <div class="kicker">RACE PAUSED</div>
+              <h2>PAUSED</h2>
+              <div class="btn-row">
+                <button id="btn-resume" class="btn-primary" type="button">RESUME</button>
+                <button id="btn-pause-restart" class="btn-secondary" type="button">RESTART</button>
+                <button id="btn-pause-tracks" class="btn-secondary" type="button">CIRCUITS</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Finish / Podium Overlay -->
+          <div id="overlay-finish" class="overlay hidden">
+            <div class="card card-sm">
+              <div id="finish-kicker" class="kicker">CHECKERED FLAG</div>
+              <h2 id="finish-title">1ST PLACE!</h2>
+              <div class="summary-grid">
+                <div class="sum-cell"><span class="lbl">RACE TIME</span><span id="sum-time" class="val">00:00.0</span></div>
+                <div class="sum-cell"><span class="lbl">BEST LAP</span><span id="sum-lap" class="val">00:00.0</span></div>
+                <div class="sum-cell"><span class="lbl">DRIFT SCORE</span><span id="sum-drift" class="val gold">0</span></div>
+                <div class="sum-cell"><span class="lbl">RECORD</span><span id="sum-best" class="val accent">--:--.-</span></div>
+              </div>
+              <div class="btn-row">
+                <button id="btn-next-track" class="btn-primary" type="button">NEXT CIRCUIT</button>
+                <button id="btn-race-again" class="btn-secondary" type="button">RACE AGAIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
