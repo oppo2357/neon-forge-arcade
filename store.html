@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commercial Source Kit — Neon Forge Arcade (11 Pure-TypeScript HTML5 Games)</title>
+    <style>
+      :root {
+        --bg: #070a18;
+        --card: rgba(16, 22, 48, 0.92);
+        --border: rgba(148, 179, 255, 0.24);
+        --text: #eef4ff;
+        --muted: #9eb0d4;
+        --cyan: #5eead4;
+        --gold: #fcd34d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 50% 0%, #1a2452 0%, #090d20 55%, #050712 100%);
+        color: var(--text);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+      .back { color: var(--cyan); text-decoration: none; font-size: 13px; font-weight: 800; }
+      .back:hover { text-decoration: underline; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 26px;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 26px;
+        margin-bottom: 26px;
+      }
+      @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+      .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; }
+      .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: var(--cyan); }
+      h1 {
+        margin: 8px 0 12px;
+        font-size: clamp(26px, 3.8vw, 38px);
+        line-height: 1.15;
+        font-weight: 900;
+      }
+      .lead { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+      .stat { background: rgba(7, 11, 26, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+      .stat strong { display: block; font-size: 18px; color: var(--gold); }
+      .stat span { font-size: 11px; color: var(--muted); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 900;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+      }
+      .btn-primary { background: linear-gradient(90deg, #38bdf8, var(--cyan)); color: #061024; }
+      .btn-gold { background: linear-gradient(90deg, #fbbf24, #fde68a); color: #1a1102; }
+      .btn-ghost { border: 1px solid var(--border); background: transparent; color: var(--text); }
+      .section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 22px;
+      }
+      h2 { margin: 0 0 14px; font-size: 21px; }
+      .tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      @media (max-width: 720px) { .tiers { grid-template-columns: 1fr; } }
+      .tier {
+        background: rgba(7, 11, 26, 0.88);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .tier.featured { border-color: var(--gold); box-shadow: 0 0 28px rgba(252, 211, 77, 0.12); }
+      .price { font-size: 34px; font-weight: 900; color: var(--cyan); margin: 6px 0 10px; }
+      .tier.featured .price { color: var(--gold); }
+      .tier ul { padding-left: 18px; margin: 0 0 18px; color: var(--muted); font-size: 13px; flex: 1; }
+      .tier li { margin-bottom: 6px; }
+      .spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+      .spec-item {
+        background: rgba(7, 11, 26, 0.85);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .spec-item:hover { border-color: var(--cyan); }
+      .spec-item .t { font-size: 14px; font-weight: 800; color: var(--text); }
+      .spec-item .m { font-size: 11px; color: var(--cyan); font-weight: 700; margin-top: 2px; }
+      .spec-item .d { font-size: 12px; color: var(--muted); margin-top: 4px; }
+      footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="back" href="./index.html">← Back to Live 11-Game Arcade</a>
+        <span style="font-size:12px;color:var(--muted);">v1.0 · Pure TypeScript 5 + Vite 6 · Zero External Dependencies</span>
+      </div>
+
+      <section class="hero">
+        <div>
+          <div class="kicker">COMMERCIAL HTML5 SOURCE &amp; WHITE-LABEL PORTAL KIT</div>
+          <h1>Launch 11 Instant HTML5 Games Under Your Own Brand</h1>
+          <p class="lead">
+            Full clean TypeScript source code (with lockfiles) for all 11 live playable games, a deployable white-label arcade <code>Portal/</code> folder with <code>config.json</code> branding, an optional multi-portal SDK starter adapter, and offline HTML documentation.
+          </p>
+          <div class="stats">
+            <div class="stat"><strong>11</strong><span>Complete Games</span></div>
+            <div class="stat"><strong>0</strong><span>Runtime Deps</span></div>
+            <div class="stat"><strong>&lt;18 KB</strong><span>Zipped (Dec. KB)</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#licenses">Compare Licenses ($29 / $79)</a>
+            <a class="btn btn-ghost" href="./index.html">Play All 11 Live Demos →</a>
+          </div>
+        </div>
+        <img src="./covers/commercial-kit-hero.webp" alt="Neon Forge Arcade 11-Game Commercial Source Kit preview" />
+      </section>
+
+      <section class="section" id="licenses">
+        <h2>Direct-Sale Commercial License Tiers</h2>
+        <p style="margin:-6px 0 16px;font-size:13px;color:var(--muted);">
+          Direct storefront terms below apply to Gumroad / itch.io purchases (Envato CodeCanyon listings use Envato's standard single-End-Product Regular/Extended Licenses). Instant checkout links are being published; use the request buttons below to receive a direct checkout link (opens a public GitHub issue).
+        </p>
+        <div class="tiers">
+          <div class="tier">
+            <div class="kicker">DIRECT-SALE INDIE LICENSE</div>
+            <div class="price">$29 <span style="font-size:13px;color:var(--muted);font-weight:600;">one-time</span></div>
+            <ul>
+              <li>Full editable TypeScript source + <code>package-lock.json</code> for all 11 games</li>
+              <li>Deployable white-label <code>Portal/</code> folder (<code>index.html</code> + <code>config.json</code> + covers + builds)</li>
+              <li>Optional starter SDK adapter for CrazyGames, GamePix, Poki &amp; Self-Hosted</li>
+              <li>One-command <code>node Source/build-all.mjs --install</code> clean rebuild pipeline</li>
+              <li>Deploy on 1 owned brand website or free-to-play ad-monetized web portal account</li>
+              <li>Zero external CDNs, fonts, trackers, or third-party royalties</li>
+            </ul>
+            <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Commercial+License+Inquiry+%E2%80%94+Indie+%28%2429%29&body=Hi+Neon+Forge+Arcade%2C+please+share+the+Indie+Commercial+License+%28%2429%29+checkout+link+for+the+11-Game+HTML5+Kit." target="_blank" rel="noopener">Request Indie Checkout Link ($29) →</a>
+          </div>
+
+          <div class="tier featured">
+            <div class="kicker" style="color:var(--gold);">DIRECT-SALE AGENCY LICENSE</div>
+            <div class="price">$79 <span style="font-size:13px;color:var(--muted);font-weight:600;">one-time</span></div>
+            <ul>
+              <li><strong>Everything in Indie License</strong>, plus:</li>
+              <li><strong>Unlimited client compiled deployments</strong>, advergaming campaigns &amp; brand reskins</li>
+              <li><strong>Paid End Products permitted</strong> (mobile Capacitor/WebView apps, paid portals, SaaS)</li>
+              <li>Full team seat editing rights for your agency (clients receive compiled builds)</li>
+              <li>All 11 pre-built production bundles + bundled WebP cover thumbnails</li>
+              <li>Complete offline HTML documentation, source map &amp; customization cookbook</li>
+            </ul>
+            <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Commercial+License+Inquiry+%E2%80%94+Agency+%28%2479%29&body=Hi+Neon+Forge+Arcade%2C+please+share+the+Agency+Commercial+License+%28%2479%29+checkout+link+for+the+11-Game+HTML5+Kit." target="_blank" rel="noopener">Request Agency Checkout Link ($79) →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Test All 11 Included Games Live Right Now</h2>
+        <div class="spec-grid">
+          <a class="spec-item" href="./games/forge-bastion/index.html"><div class="t">01. Forge Bastion</div><div class="m">Merge Tower Defense · 17.2 KB</div><div class="d">Turret merge grid, wave spawner &amp; overdrive.</div></a>
+          <a class="spec-item" href="./games/deep-drill/index.html"><div class="t">02. Deep Drill Tycoon</div><div class="m">Idle Mining · 13.8 KB</div><div class="d">Layered strata, upgrades &amp; offline earnings.</div></a>
+          <a class="spec-item" href="./games/cosmic-drop/index.html"><div class="t">03. Cosmic Drop</div><div class="m">Physics Merge · 17.5 KB</div><div class="d">Suika-style planet merges &amp; Gravity Shake.</div></a>
+          <a class="spec-item" href="./games/prism-breaker/index.html"><div class="t">04. Prism Breaker</div><div class="m">Roguelike Arcade · 14.4 KB</div><div class="d">Multiball chains, lasers &amp; perk drafts.</div></a>
+          <a class="spec-item" href="./games/starward-swarm/index.html"><div class="t">05. Starward Swarm</div><div class="m">Arena Survivor · 15.8 KB</div><div class="d">Orbital blades, dash &amp; auto-fire waves.</div></a>
+          <a class="spec-item" href="./games/turbo-drift/index.html"><div class="t">06. Turbo Drift</div><div class="m">Drift Racing · 15.3 KB</div><div class="d">3 neon circuits, x4 combos &amp; 3 AI rivals.</div></a>
+          <a class="spec-item" href="./games/solitaire-synth/index.html"><div class="t">07. Solitaire Synth</div><div class="m">Card Solitaire · 12.7 KB</div><div class="d">Solver-verified winnable Klondike + Daily.</div></a>
+          <a class="spec-item" href="./games/neon-mahjong/index.html"><div class="t">08. Neon Mahjong</div><div class="m">3D Tile Match · 13.0 KB</div><div class="d">3 solvable layouts, x5 combos &amp; Shuffle.</div></a>
+          <a class="spec-item" href="./games/block-pulse/index.html"><div class="t">09. Block Pulse</div><div class="m">8×8 Block Blast · 12.3 KB</div><div class="d">Multi-line clears &amp; 3×3 Pulse Bombs.</div></a>
+          <a class="spec-item" href="./games/bubble-nova/index.html"><div class="t">10. Bubble Nova</div><div class="m">Bubble Shooter · 12.9 KB</div><div class="d">Ricochet laser, avalanches &amp; Rainbow Wilds.</div></a>
+          <a class="spec-item" href="./games/sudoku-synth/index.html"><div class="t">11. Sudoku Synth</div><div class="m">Unique-Solution Sudoku · 13.1 KB</div><div class="d">MRV solver, Notes, Lock &amp; Smart Hints.</div></a>
+        </div>
+      </section>
+
+      <footer>Neon Forge Arcade Commercial Kit v1.0 · Zero External Requests · Desktop &amp; Mobile Responsive</footer>
+    </div>
+  </body>
+</html>
