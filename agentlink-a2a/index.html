@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentLink A2A Pro — A2A v1.0 Protocol Server &amp; Multi-Agent Security Studio</title>
+    <script type="module" crossorigin src="./assets/index-BVthcpYK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNlUhbGZ.css">
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card hero">
+        <div>
+          <div class="eyebrow">ZERO-DEPENDENCY TYPESCRIPT · A2A V1.0 PROTOCOL SPEC</div>
+          <h1>AgentLink A2A Pro</h1>
+          <p>
+            Hardened Node.js 20+ TypeScript boilerplate for the
+            <strong>Agent2Agent (A2A) v1.0</strong> protocol — featuring
+            <strong>RFC 8785 JCS + Ed25519 JWS</strong> signed AgentCards, a strict
+            <strong>9-state async task engine</strong>, live <strong>SSE streaming</strong>,
+            multi-tenant isolation, <strong>SSRF webhook guardrails</strong>, and a
+            <strong>16-vector security eval harness</strong>.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <strong>0</strong>
+              <span>Runtime Deps</span>
+            </div>
+            <div class="stat">
+              <strong>A2A v1.0</strong>
+              <span>Ed25519 JWS</span>
+            </div>
+            <div class="stat">
+              <strong>16 / 16</strong>
+              <span>Security Evals</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#studio">Test Live A2A Engine ↓</a>
+            <a class="btn btn-gold" href="#pricing">Commercial Kit ($49 / $129)</a>
+          </div>
+        </div>
+        <img
+          class="hero-art"
+          src="./agentlink-a2a-hero.webp"
+          alt="AgentLink A2A Pro isometric multi-agent constellation"
+          width="1280"
+          height="720"
+        />
+      </section>
+
+      <section class="card" id="studio">
+        <div class="eyebrow">LOCAL IN-BROWSER ENGINE SIMULATION (A2A V1.0 PROTOJSON &amp; SECURITY CORE)</div>
+        <h2>Interactive A2A v1.0 Task Lifecycle &amp; Security Simulator</h2>
+
+        <div class="status-strip">
+          <span>Active Task: <strong id="st-task">—</strong></span>
+          <span>Task State: <strong id="st-state">—</strong></span>
+          <span>Active Tenant: <strong id="st-tenant">tenant-alpha</strong></span>
+          <span>Audit Receipts: <strong id="st-audit">0</strong></span>
+        </div>
+
+        <div class="preset-bar">
+          <button class="btn-pill active" id="btn-card">1. Verify Signed AgentCard</button>
+          <button class="btn-pill" id="btn-send">2. SendMessage (Complete + Artifact)</button>
+          <button class="btn-pill" id="btn-multiturn">3. Multi-Turn (INPUT_REQUIRED → Complete)</button>
+          <button class="btn-pill" id="btn-sse">4. SendStreamingMessage (SSE)</button>
+          <button class="btn-pill attack" id="btn-tamper">5. Card Tamper &amp; Poisoning Attack</button>
+          <button class="btn-pill attack" id="btn-tenant">6. Cross-Tenant Steal (-32001)</button>
+          <button class="btn-pill attack" id="btn-ssrf">7. Push Webhook SSRF (169.254.169.254)</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="code-label">
+              <span>A2A v1.0 Request / Input</span>
+              <span id="req-badge" class="badge badge-warn">READY</span>
+            </div>
+            <pre class="box" id="req-view"></pre>
+          </div>
+          <div>
+            <div class="code-label">
+              <span>A2A Server Response / Security Verdict</span>
+              <span id="res-badge" class="badge badge-pass">WAIT</span>
+            </div>
+            <pre class="box" id="res-view"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="evals">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">AUTOMATED CONFORMANCE &amp; SECURITY REGRESSION</div>
+            <h2>16-Vector Adversarial Eval Harness</h2>
+          </div>
+          <div class="cta-row">
+            <span id="eval-summary-badge" class="badge badge-warn">PENDING</span>
+            <button class="btn btn-primary" id="btn-run-evals">Run All 16 A2A Evals</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Conformance / Security Vector</th>
+                <th>Status</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="eval-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="audit">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">CRYPTOGRAPHIC INTEGRITY</div>
+            <h2>Anchored SHA-256 Task Audit Chain</h2>
+          </div>
+          <div class="cta-row">
+            <span id="chain-badge" class="badge badge-pass">Chain Verified</span>
+            <button class="btn btn-ghost" id="btn-verify-chain">Verify Hash Chain</button>
+          </div>
+        </div>
+        <pre class="box" id="audit-view"></pre>
+      </section>
+
+      <section class="card" id="pricing">
+        <div class="eyebrow">COMMERCIAL SOURCE KIT · DIRECT-SALE &amp; ENVATO READY</div>
+        <h2>Commercial License Tiers</h2>
+        <p style="color: var(--muted); margin-top: 0; font-size: 14px">
+          Includes full zero-dependency TypeScript <code>Server/</code> (Ed25519 JWS + RFC 8785 JCS
+          AgentCard signer/verifier, 9-state task engine, SSE streaming, SSRF webhook guard, locked
+          <code>package-lock.json</code>, Docker, 16-vector CLI evals, Node tests), pre-built
+          <code>Playground/</code>, editable <code>PlaygroundSource/</code>, and offline
+          <code>Documentation/index.html</code>. Direct storefront checkout links are being
+          published; use the request buttons below to open a checkout request issue.
+        </p>
+        <div class="tiers">
+          <div class="tier">
+            <div>
+              <div class="eyebrow" style="color: var(--cyan)">INDIE / SOLO DEVELOPER</div>
+              <div class="tier-price" style="color: var(--cyan)">
+                $49 <small>one-time</small>
+              </div>
+              <ul>
+                <li>Full zero-dependency TypeScript A2A v1.0 server &amp; Ed25519 JWS/JCS source</li>
+                <li>9-state async task engine, SSE streaming &amp; SSRF push-webhook guard</li>
+                <li>16-vector CLI &amp; browser conformance + security eval harness</li>
+                <li>Deploy in 1 commercial multi-agent product or SaaS platform</li>
+              </ul>
+            </div>
+            <a
+              class="btn btn-primary"
+              href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Checkout+Request:+AgentLink+A2A+Pro+Indie+License+($49)"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Request Indie Checkout Link ($49) →</a
+            >
+          </div>
+          <div class="tier featured">
+            <div>
+              <div class="eyebrow" style="color: var(--gold)">TEAM / AGENCY EXTENDED</div>
+              <div class="tier-price" style="color: var(--gold)">
+                $129 <small>one-time</small>
+              </div>
+              <ul>
+                <li>Everything in Indie License, plus:</li>
+                <li>Unlimited commercial multi-agent platforms &amp; client A2A gateways</li>
+                <li>Unlimited developer seats within your organization or agency</li>
+                <li>White-label rights + editable <code>PlaygroundSource/</code> for client portals</li>
+              </ul>
+            </div>
+            <a
+              class="btn btn-gold"
+              href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Checkout+Request:+AgentLink+A2A+Pro+Team+License+($129)"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Request Team Checkout Link ($129) →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        AgentLink A2A Pro v1.0.0 · 100% Pure TypeScript · Zero Runtime Dependencies · A2A v1.0 Spec
+      </footer>
+    </main>
+  </body>
+</html>
