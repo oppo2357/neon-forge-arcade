@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForgeMCP Pro — Stateless MCP 2026-07-28 Server &amp; Adversarial Eval Studio</title>
+    <script type="module" crossorigin src="./assets/index-Ct32JajT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0Oe9hVg.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="kicker">ZERO-DEPENDENCY TYPESCRIPT · MCP 2026-07-28 STATELESS SPEC</div>
+          <h1>ForgeMCP Pro</h1>
+          <p class="lead">
+            Hardened Node.js 20+ TypeScript MCP Server boilerplate (Stdio + Streamable HTTP) with timing-safe Bearer auth, DNS-rebinding Origin defense, strict schema validation, destructive dry-run guards, SHA-256 hash-chained audit logs, and a <strong>16-vector adversarial eval harness</strong>.
+          </p>
+          <div class="kpi-row">
+            <div class="kpi"><strong>0</strong><span>Runtime Deps</span></div>
+            <div class="kpi"><strong>2026-07-28</strong><span>Stateless MCP</span></div>
+            <div class="kpi"><strong>16 / 16</strong><span>Adversarial Evals</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#playground">Test Live Engine ↓</a>
+            <a class="btn btn-gold" href="#pricing">Commercial Kit ($39 / $99)</a>
+          </div>
+        </div>
+        <img class="hero-art" src="./forgemcp-hero.webp" alt="ForgeMCP Pro protocol core and security guardrails showcase" />
+      </header>
+
+      <section class="panel" id="playground">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">LOCAL IN-BROWSER ENGINE SIMULATION (EXACT PROTOCOL CORE)</div>
+            <h2>Live JSON-RPC Inspector &amp; Security Guardrail Simulator</h2>
+          </div>
+          <div class="preset-row" id="preset-row"></div>
+        </div>
+
+        <div class="auth-bar">
+          <label class="field">
+            <span>Bearer Token (active demo secret: <code>forgemcp-demo-secret-2026</code>)</span>
+            <input id="inp-token" type="text" value="forgemcp-demo-secret-2026" />
+          </label>
+          <button id="btn-send" class="btn btn-primary" type="button">Send JSON-RPC Request →</button>
+          <button id="btn-burst" class="btn btn-ghost" type="button">Simulate Rate-Limit Burst (×6)</button>
+        </div>
+
+        <div class="io-grid">
+          <div>
+            <label class="io-label" for="req-json">JSON-RPC 2.0 Request Payload</label>
+            <textarea id="req-json" rows="11" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <div class="io-label">Server Response Envelope</div>
+            <pre id="res-json" class="code-out">Click "Send JSON-RPC Request" or pick a preset above.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="eval-section">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">AUTOMATED SECURITY &amp; PROTOCOL VERIFICATION</div>
+            <h2>16-Vector Adversarial Eval Harness</h2>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span id="eval-badge" class="badge">Ready</span>
+            <button id="btn-run-eval" class="btn btn-primary" type="button">Run All 16 Adversarial Evals</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="eval-table">
+            <thead>
+              <tr><th>ID</th><th>Category</th><th>Adversarial Vector</th><th>Status</th><th>Evidence</th></tr>
+            </thead>
+            <tbody id="eval-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">CRYPTOGRAPHIC INTEGRITY</div>
+            <h2>Live SHA-256 Hash-Chained Audit Log</h2>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span id="chain-badge" class="badge ok">Chain Verified</span>
+            <button id="btn-verify-chain" class="btn btn-ghost" type="button">Verify Hash Chain</button>
+          </div>
+        </div>
+        <pre id="audit-log" class="code-out small"></pre>
+      </section>
+
+      <section class="panel" id="pricing">
+        <div class="kicker">COMMERCIAL SOURCE KIT · DIRECT-SALE &amp; ENVATO READY</div>
+        <h2>Direct-Sale Commercial License Tiers</h2>
+        <p class="sub-note">
+          Includes full TypeScript <code>Server/</code> (Stdio + Streamable HTTP + Dockerfile + <code>package-lock.json</code> + 16-vector CLI eval harness + Node tests), interactive <code>Playground/</code>, and offline <code>Documentation/index.html</code>. Direct storefront checkout links are being published; use the request buttons below to receive a checkout link (opens a public GitHub issue).
+        </p>
+        <div class="tiers">
+          <div class="tier">
+            <div class="kicker">INDIE COMMERCIAL LICENSE</div>
+            <div class="price">$39 <span class="once">one-time</span></div>
+            <ul>
+              <li>Full zero-dependency TypeScript MCP 2026-07-28 Server source</li>
+              <li>Stdio + Streamable HTTP transports, Docker multi-stage build</li>
+              <li>16-vector CLI &amp; browser adversarial eval harness</li>
+              <li>Deploy across 1 owned product or commercial SaaS service</li>
+            </ul>
+            <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=ForgeMCP+Pro+License+Inquiry+%E2%80%94+Indie+%28%2439%29&body=Hi%2C+please+share+the+Indie+Commercial+License+%28%2439%29+checkout+link+for+ForgeMCP+Pro." target="_blank" rel="noopener">Request Indie Checkout Link ($39) →</a>
+          </div>
+          <div class="tier featured">
+            <div class="kicker gold">TEAM / AGENCY LICENSE</div>
+            <div class="price gold">$99 <span class="once">one-time</span></div>
+            <ul>
+              <li><strong>Everything in Indie License</strong>, plus:</li>
+              <li>Unlimited client MCP server deployments &amp; internal enterprise tools</li>
+              <li>Unlimited developer seats within your organization or agency</li>
+              <li>Full interactive Browser Inspector + white-label customization rights</li>
+            </ul>
+            <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=ForgeMCP+Pro+License+Inquiry+%E2%80%94+Team+%28%2499%29&body=Hi%2C+please+share+the+Team%2FAgency+License+%28%2499%29+checkout+link+for+ForgeMCP+Pro." target="_blank" rel="noopener">Request Team Checkout Link ($99) →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>ForgeMCP Pro v1.0.0 · 100% Pure TypeScript · Zero Runtime Dependencies · MCP 2026-07-28 Stateless Spec</footer>
+    </div>
+  </body>
+</html>
