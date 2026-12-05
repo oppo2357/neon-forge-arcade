@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Commercial Source Kit — Neon Forge Arcade (12 Pure-TypeScript HTML5 Games)</title>
+    <title>Neon Forge TypeScript Kits — Zero-Dependency Node.js 20+ Commercial Backend Boilerplates</title>
     <style>
       :root {
         --bg: #070a18;
@@ -25,6 +25,7 @@
       }
       .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
       .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+      .nav-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
       .back { color: var(--cyan); text-decoration: none; font-size: 13px; font-weight: 800; }
       .back:hover { text-decoration: underline; }
       .hero {
@@ -38,6 +39,7 @@
         padding: 26px;
         margin-bottom: 26px;
       }
+      .hero-single { grid-template-columns: 1fr; }
       @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
       .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; }
       .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: var(--cyan); }
@@ -48,7 +50,8 @@
         font-weight: 900;
       }
       .lead { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
-      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+      @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
       .stat { background: rgba(7, 11, 26, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
       .stat strong { display: block; font-size: 18px; color: var(--gold); }
       .stat span { font-size: 11px; color: var(--muted); }
@@ -57,7 +60,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 11px 18px;
+        padding: 10px 16px;
         border-radius: 999px;
         font-size: 13px;
         font-weight: 900;
@@ -68,6 +71,7 @@
       .btn-primary { background: linear-gradient(90deg, #38bdf8, var(--cyan)); color: #061024; }
       .btn-gold { background: linear-gradient(90deg, #fbbf24, #fde68a); color: #1a1102; }
       .btn-ghost { border: 1px solid var(--border); background: transparent; color: var(--text); }
+      .btn-sm { padding: 7px 12px; font-size: 12px; }
       .section {
         background: var(--card);
         border: 1px solid var(--border);
@@ -92,53 +96,161 @@
       .tier ul { padding-left: 18px; margin: 0 0 18px; color: var(--muted); font-size: 13px; flex: 1; }
       .tier li { margin-bottom: 6px; }
       .spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+      .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 14px; }
       .spec-item {
-        background: rgba(7, 11, 26, 0.85);
+        background: rgba(7, 11, 26, 0.88);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 12px 14px;
+        border-radius: 14px;
+        padding: 15px 16px;
         text-decoration: none;
         color: inherit;
+        display: flex;
+        flex-direction: column;
       }
       .spec-item:hover { border-color: var(--cyan); }
-      .spec-item .t { font-size: 14px; font-weight: 800; color: var(--text); }
-      .spec-item .m { font-size: 11px; color: var(--cyan); font-weight: 700; margin-top: 2px; }
-      .spec-item .d { font-size: 12px; color: var(--muted); margin-top: 4px; }
+      .spec-item .t { font-size: 15px; font-weight: 800; color: var(--text); }
+      .spec-item .m { font-size: 11px; color: var(--cyan); font-weight: 700; margin-top: 3px; }
+      .spec-item .d { font-size: 12.5px; color: var(--muted); margin-top: 6px; flex: 1; }
+      .kit-meta { font-size: 11px; color: #cbd5e1; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,179,255,0.14); }
       footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
     </style>
   </head>
   <body>
     <div class="wrap">
       <div class="topbar">
-        <a class="back" href="./index.html">← Back to Live 12-Game Arcade</a>
-        <span style="font-size:12px;color:var(--muted);">v1.1.0 · Pure TypeScript 5 + Vite 6 · Zero External Dependencies</span>
+        <div class="nav-links">
+          <a class="back" href="#backend-kits">Backend TypeScript Kits (6)</a>
+          <a class="back" href="#html5-arcade-kit">HTML5 12-Game Kit</a>
+          <a class="back" href="https://github.com/oppo2357" target="_blank" rel="noopener">Free MIT Cores (GitHub) ↗</a>
+        </div>
+        <span style="font-size:12px;color:var(--muted);">Node.js 20+ Pure TypeScript · 0 Runtime Deps · Instant Base USDC Fulfillment</span>
       </div>
 
-      <section class="hero">
+      <section class="hero hero-single">
+        <div>
+          <div class="kicker">ZERO-DEPENDENCY NODE.JS 20+ COMMERCIAL BACKEND STARTER KITS</div>
+          <h1>Production TypeScript Infrastructure Kits You Own Forever</h1>
+          <p class="lead">
+            Skip recurring SaaS auth, webhook, licensing, and AI-protocol fees. Six hardened, zero-runtime-dependency TypeScript boilerplates — each backed by a public CI-green MIT core on GitHub, a live browser security simulator, Docker setup, and a 16-vector adversarial eval suite.
+          </p>
+          <div class="stats">
+            <div class="stat"><strong>6 Kits</strong><span>Node.js 20+ TS</span></div>
+            <div class="stat"><strong>0</strong><span>Runtime Deps</span></div>
+            <div class="stat"><strong>16 / 16</strong><span>Adversarial Evals</span></div>
+            <div class="stat"><strong>~6s</strong><span>Base USDC ZIP</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="#backend-kits">Browse All 6 Backend Kits ($39–$129) ↓</a>
+            <a class="btn btn-primary" href="./paywall402/">Try Live x402 Paywall Studio</a>
+            <a class="btn btn-ghost" href="https://github.com/oppo2357" target="_blank" rel="noopener">Inspect Free MIT Cores (GitHub)</a>
+          </div>
+          <p class="usdc-trust-note" style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#94a3b8">No account or signup · Base Mainnet USDC instant settlement (~6s, 3-block finality) · Private ZIP download + disconnect-safe recovery key</p>
+        </div>
+      </section>
+
+      <section class="section" id="backend-kits">
+        <h2>6 Production TypeScript Backend Kits (Instant Private ZIP Delivery)</h2>
+        <p style="margin:-6px 0 16px;font-size:13px;color:var(--muted);">
+          Every kit ships with full TypeScript <code>Server/</code> source, locked <code>package-lock.json</code> (0 runtime dependencies), hardened non-root <code>Dockerfile</code>, interactive browser studio, offline HTML operations docs, and Indie / Team commercial licenses. Test the free MIT core and live playground first, then unlock the full Pro ZIP in one on-chain Base USDC transaction.
+        </p>
+        <div class="kit-grid">
+          <div class="spec-item">
+            <div class="t">AuthGate Pro v1.0.0 — $49 / $129</div>
+            <div class="m">OAuth 2.1 + RFC 9449 DPoP + WebAuthn L3 · 0 Deps</div>
+            <div class="d">Mandatory S256 PKCE, RFC 8707/9728 resource indicators, EdDSA/ES256 DPoP sender-constrained tokens, rotating refresh family revocation &amp; W3C WebAuthn L3 passkeys.</div>
+            <div class="kit-meta">ZIP: 227 KB · 33 files · 16/16 evals · Dockerfile + PlaygroundSource</div>
+            <div class="cta-row" style="margin-top:10px;gap:6px;">
+              <button type="button" class="btn btn-gold btn-sm" data-usdc-sku="authgate-indie" data-usdc-title="AuthGate Pro — Indie License" data-usdc-price="49">Buy Indie ($49)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-usdc-sku="authgate-team" data-usdc-title="AuthGate Pro — Team License" data-usdc-price="129">Team ($129)</button>
+              <a class="btn btn-ghost btn-sm" href="./authgate/">Live Studio</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/oppo2357/authgate-core" target="_blank" rel="noopener">MIT Core</a>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <div class="t">WebhookRelay Pro v1.0.0 — $49 / $129</div>
+            <div class="m">RFC 9421 + RFC 9530 + Connection-Pinned SSRF · 0 Deps</div>
+            <div class="d">Ed25519 &amp; HMAC-SHA256 RFC 9421 HTTP Message Signatures, RFC 9530 Content-Digest, connection-pinned SSRF guard, encrypted outbox, circuit breakers &amp; DLQ replay.</div>
+            <div class="kit-meta">ZIP: 268 KB · 32 files · 16/16 evals · Dockerfile + PlaygroundSource</div>
+            <div class="cta-row" style="margin-top:10px;gap:6px;">
+              <button type="button" class="btn btn-gold btn-sm" data-usdc-sku="webhookrelay-indie" data-usdc-title="WebhookRelay Pro — Indie License" data-usdc-price="49">Buy Indie ($49)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-usdc-sku="webhookrelay-team" data-usdc-title="WebhookRelay Pro — Team License" data-usdc-price="129">Team ($129)</button>
+              <a class="btn btn-ghost btn-sm" href="./webhookrelay/">Live Studio</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/oppo2357/webhookrelay-core" target="_blank" rel="noopener">MIT Core</a>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <div class="t">LicenseVault Pro v1.0.0 — $39 / $99</div>
+            <div class="m">Ed25519 Offline Licensing &amp; 4-Provider Webhooks · 0 Deps</div>
+            <div class="d">Offline Ed25519 LV1 license keys, monotonic signed CRLs (ETag/304), seat activation limits, and Stripe / Paddle / Lemon Squeezy / Standard Webhooks handlers.</div>
+            <div class="kit-meta">ZIP: 224 KB · 32 files · 16/16 evals · Dockerfile + PlaygroundSource</div>
+            <div class="cta-row" style="margin-top:10px;gap:6px;">
+              <button type="button" class="btn btn-gold btn-sm" data-usdc-sku="licensevault-indie" data-usdc-title="LicenseVault Pro — Indie License" data-usdc-price="39">Buy Indie ($39)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-usdc-sku="licensevault-team" data-usdc-title="LicenseVault Pro — Team License" data-usdc-price="99">Team ($99)</button>
+              <a class="btn btn-ghost btn-sm" href="./licensevault/">Live Studio</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/oppo2357/licensevault-core" target="_blank" rel="noopener">MIT Core</a>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <div class="t">PayWall402 Pro v1.0.0 — $49 / $129</div>
+            <div class="m">x402 V2 HTTP Payment Paywall · 0 Runtime Deps</div>
+            <div class="d">Hardened Node HTTP + Web Fetch Edge x402 V2 paywall, atomic EIP-3009 nonce locks, canonical resource binding, AI Agent BudgetGuard &amp; SHA-256 receipt chain.</div>
+            <div class="kit-meta">ZIP: 212 KB · 0 deps · 16/16 evals · Node + Edge + PlaygroundSource</div>
+            <div class="cta-row" style="margin-top:10px;gap:6px;">
+              <button type="button" class="btn btn-gold btn-sm" data-usdc-sku="paywall402-indie" data-usdc-title="PayWall402 Pro — Indie License" data-usdc-price="49">Buy Indie ($49)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-usdc-sku="paywall402-team" data-usdc-title="PayWall402 Pro — Team License" data-usdc-price="129">Team ($129)</button>
+              <a class="btn btn-ghost btn-sm" href="./paywall402/">Live Studio</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/oppo2357/paywall402-core" target="_blank" rel="noopener">MIT Core</a>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <div class="t">ForgeMCP Pro v1.0.0 — $39 / $99</div>
+            <div class="m">MCP 2026-07-28 Stateless Server · 0 Runtime Deps</div>
+            <div class="d">Hardened TypeScript Streamable HTTP + Stdio MCP boilerplate with Origin/DNS-rebinding checks, prompt-injection/SSRF guardrails &amp; adversarial CLI eval harness.</div>
+            <div class="kit-meta">ZIP: 146 KB · 23 files · 0 deps · Dockerfile + Playground</div>
+            <div class="cta-row" style="margin-top:10px;gap:6px;">
+              <button type="button" class="btn btn-gold btn-sm" data-usdc-sku="forgemcp-indie" data-usdc-title="ForgeMCP Pro — Indie License" data-usdc-price="39">Buy Indie ($39)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-usdc-sku="forgemcp-team" data-usdc-title="ForgeMCP Pro — Team License" data-usdc-price="99">Team ($99)</button>
+              <a class="btn btn-ghost btn-sm" href="./forgemcp/">Live Studio</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/oppo2357/forgemcp-core" target="_blank" rel="noopener">MIT Core</a>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <div class="t">AgentLink A2A Pro v1.0.0 — $49 / $129</div>
+            <div class="m">A2A v1.0 Multi-Agent Server · 0 Runtime Deps</div>
+            <div class="d">Normative A2A v1.0 server, RFC 8785 JCS + real Ed25519 JWS AgentCards, strict task FSM, live SSE streaming, SSRF-hardened push notifications &amp; 16-vector evals.</div>
+            <div class="kit-meta">ZIP: 221 KB · 0 deps · 16/16 evals · Dockerfile + PlaygroundSource</div>
+            <div class="cta-row" style="margin-top:10px;gap:6px;">
+              <button type="button" class="btn btn-gold btn-sm" data-usdc-sku="agentlink-indie" data-usdc-title="AgentLink A2A Pro — Indie License" data-usdc-price="49">Buy Indie ($49)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-usdc-sku="agentlink-team" data-usdc-title="AgentLink A2A Pro — Team License" data-usdc-price="129">Team ($129)</button>
+              <a class="btn btn-ghost btn-sm" href="./agentlink-a2a/">Live Studio</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/oppo2357/agentlink-a2a-core" target="_blank" rel="noopener">MIT Core</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero" id="html5-arcade-kit">
         <div>
           <div class="kicker">COMMERCIAL HTML5 SOURCE &amp; WHITE-LABEL PORTAL KIT</div>
-          <h1>Launch 12 Instant HTML5 Games Under Your Own Brand</h1>
+          <h2 style="font-size:clamp(22px,3vw,30px);margin:8px 0 12px;">Neon Forge Arcade — 12 Instant HTML5 Games</h2>
           <p class="lead">
             Full clean TypeScript source code (with lockfiles) for all 12 live playable games, a deployable white-label arcade <code>Portal/</code> folder with <code>config.json</code> branding, an optional multi-portal SDK starter adapter, and offline HTML documentation.
           </p>
-          <div class="stats">
-            <div class="stat"><strong>12</strong><span>Complete Games</span></div>
-            <div class="stat"><strong>0</strong><span>Runtime Deps</span></div>
-            <div class="stat"><strong>&lt;18 KB</strong><span>Zipped (Dec. KB)</span></div>
-          </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#licenses">Compare Licenses ($29 / $79)</a>
+            <a class="btn btn-primary" href="#licenses">Compare Game Kit Licenses ($29 / $79)</a>
             <a class="btn btn-ghost" href="./index.html">Play All 12 Live Demos →</a>
           </div>
         </div>
-        <img src="./covers/commercial-kit-hero.webp" alt="Neon Forge Arcade 11-Game Commercial Source Kit preview" />
+        <img src="./covers/commercial-kit-hero.webp" alt="Neon Forge Arcade 12-Game Commercial Source Kit preview" />
       </section>
 
       <section class="section" id="licenses">
-        <h2>Direct-Sale Commercial License Tiers</h2>
-        <p style="margin:-6px 0 16px;font-size:13px;color:var(--muted);">
-          Direct storefront terms below apply to Gumroad / itch.io purchases (Envato CodeCanyon listings use Envato's standard single-End-Product Regular/Extended Licenses). Instant checkout links are being published; use the request buttons below to receive a direct checkout link (opens a public GitHub issue).
-        </p>
+        <h2>12-Game HTML5 Kit — Commercial License Tiers</h2>
         <div class="tiers">
           <div class="tier">
             <div class="kicker">DIRECT-SALE INDIE LICENSE</div>
@@ -151,7 +263,7 @@
               <li>Deploy on 1 owned brand website or free-to-play ad-monetized web portal account</li>
               <li>Zero external CDNs, fonts, trackers, or third-party royalties</li>
             </ul>
-            <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Commercial+License+Inquiry+%E2%80%94+Indie+%28%2429%29&body=Hi+Neon+Forge+Arcade%2C+please+share+the+Indie+Commercial+License+%28%2429%29+checkout+link+for+the+11-Game+HTML5+Kit." target="_blank" rel="noopener">Request Indie Checkout Link ($29) →</a>
+            <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Commercial+License+Inquiry+%E2%80%94+Indie+%28%2429%29&body=Hi+Neon+Forge+Arcade%2C+please+share+the+Indie+Commercial+License+%28%2429%29+checkout+link+for+the+12-Game+HTML5+Kit." target="_blank" rel="noopener">Request Game Kit Indie Link ($29) →</a>
           </div>
 
           <div class="tier featured">
@@ -165,13 +277,13 @@
               <li>All 12 pre-built production bundles + bundled WebP cover thumbnails</li>
               <li>Complete offline HTML documentation, source map &amp; customization cookbook</li>
             </ul>
-            <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Commercial+License+Inquiry+%E2%80%94+Agency+%28%2479%29&body=Hi+Neon+Forge+Arcade%2C+please+share+the+Agency+Commercial+License+%28%2479%29+checkout+link+for+the+11-Game+HTML5+Kit." target="_blank" rel="noopener">Request Agency Checkout Link ($79) →</a>
+            <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Commercial+License+Inquiry+%E2%80%94+Agency+%28%2479%29&body=Hi+Neon+Forge+Arcade%2C+please+share+the+Agency+Commercial+License+%28%2479%29+checkout+link+for+the+12-Game+HTML5+Kit." target="_blank" rel="noopener">Request Game Kit Agency Link ($79) →</a>
           </div>
         </div>
       </section>
 
       <section class="section">
-        <h2>Test All 12 Included Games Live Right Now</h2>
+        <h2>Test All 12 Included HTML5 Games Live</h2>
         <div class="spec-grid">
           <a class="spec-item" href="./games/forge-bastion/index.html"><div class="t">01. Forge Bastion</div><div class="m">Merge Tower Defense · 17.2 KB</div><div class="d">Turret merge grid, wave spawner &amp; overdrive.</div></a>
           <a class="spec-item" href="./games/deep-drill/index.html"><div class="t">02. Deep Drill Tycoon</div><div class="m">Idle Mining · 13.8 KB</div><div class="d">Layered strata, upgrades &amp; offline earnings.</div></a>
@@ -188,76 +300,7 @@
         </div>
       </section>
 
-      <section class="section">
-        <h2>Developer &amp; AI Infrastructure Commercial Kits (Instant Base Mainnet USDC Delivery)</h2>
-        <p style="margin:-6px 0 14px;font-size:13px;color:var(--muted);">
-          Every kit ships with 0 runtime dependencies, an MIT-licensed open-source core on GitHub (CI-verified), a live interactive browser studio, and instant private ZIP delivery via Base Mainnet USDC (3-block on-chain verification, ~6s).
-        </p>
-        <div class="spec-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-          <div class="spec-item">
-            <div class="t">PayWall402 Pro v1.0.0 — $49 / $129</div>
-            <div class="m">x402 V2 HTTP Payment Paywall · 0 Runtime Deps</div>
-            <div class="d">Hardened TypeScript HTTP 402 paywall, atomic EIP-3009 nonce locks, AI Agent BudgetGuard &amp; 16-vector security evals.</div>
-            <div class="cta-row" style="margin-top:10px;gap:6px;">
-              <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" data-usdc-sku="paywall402-indie" data-usdc-title="PayWall402 Pro — Indie License" data-usdc-price="49">Buy USDC ($49)</button>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="./paywall402/">Live Studio</a>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="https://github.com/oppo2357/paywall402-core" target="_blank" rel="noopener">MIT Core</a>
-            </div>
-          </div>
-          <div class="spec-item">
-            <div class="t">ForgeMCP Pro v1.0.0 — $39 / $99</div>
-            <div class="m">MCP 2026-07-28 Stateless Server · 0 Runtime Deps</div>
-            <div class="d">Hardened TypeScript Streamable HTTP + Stdio MCP boilerplate, 16-vector adversarial eval harness &amp; SHA-256 audit chain.</div>
-            <div class="cta-row" style="margin-top:10px;gap:6px;">
-              <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" data-usdc-sku="forgemcp-indie" data-usdc-title="ForgeMCP Pro — Indie License" data-usdc-price="39">Buy USDC ($39)</button>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="./forgemcp/">Live Studio</a>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="https://github.com/oppo2357/forgemcp-core" target="_blank" rel="noopener">MIT Core</a>
-            </div>
-          </div>
-          <div class="spec-item">
-            <div class="t">AgentLink A2A Pro v1.0.0 — $49 / $129</div>
-            <div class="m">A2A v1.0 Multi-Agent Server · 0 Runtime Deps</div>
-            <div class="d">Normative A2A v1.0 server, RFC 8785 JCS + real Ed25519 JWS AgentCards, live SSE streaming &amp; 16-vector evals.</div>
-            <div class="cta-row" style="margin-top:10px;gap:6px;">
-              <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" data-usdc-sku="agentlink-indie" data-usdc-title="AgentLink A2A Pro — Indie License" data-usdc-price="49">Buy USDC ($49)</button>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="./agentlink-a2a/">Live Studio</a>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="https://github.com/oppo2357/agentlink-a2a-core" target="_blank" rel="noopener">MIT Core</a>
-            </div>
-          </div>
-          <div class="spec-item">
-            <div class="t">WebhookRelay Pro v1.0.0 — $49 / $129</div>
-            <div class="m">RFC 9421 + RFC 9530 + Connection-Pinned SSRF · 0 Deps</div>
-            <div class="d">Ed25519 &amp; HMAC-SHA256 RFC 9421 signatures, Content-Digest, connection-pinned SSRF guard, circuit breakers &amp; DLQ outbox.</div>
-            <div class="cta-row" style="margin-top:10px;gap:6px;">
-              <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" data-usdc-sku="webhookrelay-indie" data-usdc-title="WebhookRelay Pro — Indie License" data-usdc-price="49">Buy USDC ($49)</button>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="./webhookrelay/">Live Studio</a>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="https://github.com/oppo2357/webhookrelay-core" target="_blank" rel="noopener">MIT Core</a>
-            </div>
-          </div>
-          <div class="spec-item">
-            <div class="t">AuthGate Pro v1.0.0 — $49 / $129</div>
-            <div class="m">OAuth 2.1 + RFC 9449 DPoP + WebAuthn L3 · 0 Deps</div>
-            <div class="d">Mandatory S256 PKCE, RFC 8707/9728, EdDSA/ES256 DPoP, rotating refresh family revocation &amp; W3C WebAuthn L3.</div>
-            <div class="cta-row" style="margin-top:10px;gap:6px;">
-              <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" data-usdc-sku="authgate-indie" data-usdc-title="AuthGate Pro — Indie License" data-usdc-price="49">Buy USDC ($49)</button>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="./authgate/">Live Studio</a>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="https://github.com/oppo2357/authgate-core" target="_blank" rel="noopener">MIT Core</a>
-            </div>
-          </div>
-          <div class="spec-item">
-            <div class="t">LicenseVault Pro v1.0.0 — $39 / $99</div>
-            <div class="m">Ed25519 Offline Licensing &amp; 4-Provider Webhooks · 0 Deps</div>
-            <div class="d">Offline Ed25519 LV1 keys, monotonic signed CRLs (ETag/304), Stripe/Paddle/Lemon Squeezy/Standard Webhooks &amp; 16-vector evals.</div>
-            <div class="cta-row" style="margin-top:10px;gap:6px;">
-              <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" data-usdc-sku="licensevault-indie" data-usdc-title="LicenseVault Pro — Indie License" data-usdc-price="39">Buy USDC ($39)</button>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="./licensevault/">Live Studio</a>
-              <a class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" href="https://github.com/oppo2357/licensevault-core" target="_blank" rel="noopener">MIT Core</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer>Neon Forge Arcade Commercial Kit v1.1.0 · Zero External Requests · Desktop &amp; Mobile Responsive</footer>
+      <footer>Neon Forge TypeScript Kits v1.0.0 · 0 Runtime Dependencies · Instant Base Mainnet USDC Checkout</footer>
     </div>
     <script src="./usdc-checkout.js" defer></script>
   </body>
