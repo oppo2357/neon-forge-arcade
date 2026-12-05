@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Bubble Nova: Prism Pop</title>
+    <script type="module" crossorigin src="./assets/index-CXQAmtQT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-I_JmtUX9.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="hud" aria-label="Bubble Nova HUD">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">◉</span>
+          <span class="title">BUBBLE NOVA</span>
+          <span id="storage-pill" class="pill pill-warn hidden" role="status">Save Disabled</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="lbl">SCORE</span><span id="hud-score" class="val gold">0</span></div>
+          <div class="stat"><span class="lbl">BEST</span><span id="hud-best" class="val accent">0</span></div>
+          <div class="stat"><span class="lbl">WAVE</span><span id="hud-wave" class="val">1</span></div>
+          <div class="stat"><span class="lbl">COMBO</span><span id="hud-combo" class="val pink">x0</span></div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-swap" class="btn btn-swap" type="button" title="Swap Orb (Space)">Swap</button>
+          <button id="btn-sound" class="btn" type="button">Sound: On</button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-reset" class="btn" type="button">Reset</button>
+        </div>
+      </header>
+
+      <main class="stage-wrap" id="stage-wrap">
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="game-canvas" aria-label="Bubble Nova Prism Pop hex arena"></canvas>
+
+          <!-- Start Overlay -->
+          <div id="overlay-start" class="overlay">
+            <div class="card-modal">
+              <div class="kicker">NEON FORGE ARCADE</div>
+              <h1>BUBBLE NOVA: PRISM POP</h1>
+              <p class="desc">
+                Aim ricochet laser shots to pop clusters of <strong>3+ matching prism orbs</strong>, drop floating islands for huge avalanche bonuses, and charge <strong>Rainbow Wild Orbs</strong>!
+              </p>
+              <div class="hint-row">
+                <span><strong>Mouse / Drag</strong> Aim &amp; Fire</span>
+                <span><strong>Space / Right-Click</strong> Swap Orb</span>
+              </div>
+              <button id="btn-play" class="btn-primary" type="button">PLAY NOW</button>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="overlay hidden">
+            <div class="card-modal card-sm">
+              <div class="kicker">GAME PAUSED</div>
+              <h2>PAUSED</h2>
+              <div class="btn-row">
+                <button id="btn-resume" class="btn-primary" type="button">RESUME</button>
+                <button id="btn-pause-restart" class="btn-secondary" type="button">NEW RUN</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="overlay-gameover" class="overlay hidden">
+            <div class="card-modal card-sm">
+              <div id="over-kicker" class="kicker">DANGER LINE BREACHED</div>
+              <h2>RUN COMPLETE</h2>
+              <div class="summary-grid">
+                <div class="sum-cell"><span class="lbl">SCORE</span><span id="sum-score" class="val gold">0</span></div>
+                <div class="sum-cell"><span class="lbl">BEST</span><span id="sum-best" class="val accent">0</span></div>
+                <div class="sum-cell"><span class="lbl">WAVE</span><span id="sum-wave" class="val">1</span></div>
+                <div class="sum-cell"><span class="lbl">MAX COMBO</span><span id="sum-combo" class="val pink">x0</span></div>
+              </div>
+              <div class="btn-row">
+                <button id="btn-again" class="btn-primary" type="button">PLAY AGAIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
