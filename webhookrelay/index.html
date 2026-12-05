@@ -29,6 +29,7 @@
           <a class="btn btn-primary" href="#studio">Launch Interactive Studio</a>
           <a class="btn btn-ghost" href="https://github.com/oppo2357/webhookrelay-core" target="_blank" rel="noopener noreferrer">Free MIT Core (GitHub)</a>
         </div>
+          <p class="usdc-trust-note" style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#94a3b8">No account or signup · Base Mainnet USDC instant settlement (~6s, 3-block finality) · Private ZIP download + recovery key</p>
       </div>
       <div>
         <img class="hero-art" src="./webhookrelay-hero.webp" alt="WebhookRelay Pro RFC 9421 outbound webhook relay and circuit breaker" />
@@ -97,6 +98,19 @@
         Replace recurring webhook-as-a-service bills with a self-hosted, zero-dependency TypeScript engine you own forever.
         Includes full Server, white-label Playground + editable PlaygroundSource, Dockerfile, 16-vector CI eval suite, and offline HTML documentation.
         Instant private ZIP fulfillment powered by Base Mainnet USDC (3-block on-chain verification, ~6s, disconnect-safe recovery).</p>
+      <details class="zip-manifest" style="margin:0 0 16px;padding:12px 14px;background:rgba(5,8,15,.75);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted)">
+        <summary style="cursor:pointer;color:#e2e8f0;font-weight:700">Inspect Exact Commercial ZIP Contents (268 KB · 32 Files · 0 Runtime Deps · 16/16 Verified Evals)</summary>
+        <pre style="margin:10px 0 0;padding:10px;background:#05070a;border-radius:8px;overflow:auto;font-size:12px;color:#bae6fd">webhookrelay-pro-typescript-rfc9421-outbox-kit-v1.0.zip
+├── Server/
+│   ├── src/{types,rfc9421,ssrfGuard,store,relay,httpServer,server}.ts
+│   ├── src/eval/{adversarialSuite,run}.ts (16-vector CLI harness: RFC 9421, SSRF, DLQ, race)
+│   ├── src/test/webhookrelay.test.ts      (Node HTTP + encrypted outbox tests, 0 vulns)
+│   ├── Dockerfile &amp; docker-compose.yml    (hardened non-root container)
+│   └── package.json + package-lock.json   (0 runtime dependencies)
+├── Playground/ &amp; PlaygroundSource/        (white-label editable Vite + TS studio)
+├── Documentation/index.html               (offline integration &amp; operations handbook)
+└── LICENSE_INDIE_COMMERCIAL.txt / LICENSE_TEAM_EXTENDED.txt</pre>
+      </details>
       <div class="tiers">
         <div class="tier">
           <div>

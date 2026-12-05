@@ -26,6 +26,7 @@
           <a class="btn btn-primary" href="#playground">Test Live Engine ↓</a>
           <a class="btn btn-ghost" href="https://github.com/oppo2357/forgemcp-core" target="_blank" rel="noopener noreferrer">Free MIT Core (GitHub)</a>
         </div>
+          <p class="usdc-trust-note" style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#94a3b8">No account or signup · Base Mainnet USDC instant settlement (~6s, 3-block finality) · Private ZIP download + recovery key</p>
         </div>
         <img class="hero-art" src="./forgemcp-hero.webp" alt="ForgeMCP Pro protocol core and security guardrails showcase" />
       </header>
@@ -100,6 +101,21 @@
         <h2>Direct-Sale Commercial License Tiers</h2>
         <p class="sub-note">
           Includes full TypeScript <code>Server/</code> (Stdio + Streamable HTTP + Dockerfile + <code>package-lock.json</code> + 16-vector CLI eval harness + Node tests), interactive <code>Playground/</code>, and offline <code>Documentation/index.html</code>. Instant private ZIP fulfillment powered by Base Mainnet USDC (3-block on-chain verification, ~6s, disconnect-safe recovery).</p>
+        <details class="zip-manifest" style="margin:0 0 16px;padding:12px 14px;background:rgba(5,8,15,.75);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted)">
+          <summary style="cursor:pointer;color:#e2e8f0;font-weight:700">Inspect Exact Commercial ZIP Contents (146 KB · 23 Files · 0 Runtime Deps · Verified Tests)</summary>
+          <pre style="margin:10px 0 0;padding:10px;background:#05070a;border-radius:8px;overflow:auto;font-size:12px;color:#bae6fd">forgemcp-pro-typescript-mcp-eval-kit-v1.0.zip
+├── Server/
+│   ├── src/{protocol,schema,guardrails,serverFactory}.ts
+│   ├── src/transports/{stdio,http}.ts   (Stdio + Streamable HTTP transports)
+│   ├── src/tools/exampleTools.ts        (strict JSON Schema typed tools)
+│   ├── src/eval/{adversarialSuite,run}.ts (CLI prompt-injection &amp; SSRF eval harness)
+│   ├── src/test/mcp.test.ts             (Node test runner suite, 0 vulnerabilities)
+│   ├── Dockerfile &amp; docker-compose.yml  (hardened non-root container)
+│   └── package.json + package-lock.json (0 runtime dependencies)
+├── Playground/                          (pre-built interactive MCP Eval Studio)
+├── Documentation/index.html             (offline integration &amp; operations handbook)
+└── LICENSE_INDIE_COMMERCIAL.txt / LICENSE_TEAM_EXTENDED.txt</pre>
+        </details>
         <div class="tiers">
           <div class="tier">
             <div class="kicker">INDIE COMMERCIAL LICENSE</div>
