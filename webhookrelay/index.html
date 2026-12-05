@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebhookRelay Pro v1.0.0 — RFC 9421 Signatures, Durable Outbox &amp; Circuit Breaker Kit</title>
+  <script type="module" crossorigin src="./assets/index-DSoD7mkH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BYQNMaVQ.css">
+</head>
+<body>
+  <div class="wrap">
+    <section class="card hero">
+      <div>
+        <div class="eyebrow">RFC 9421 HTTP Message Signatures &bull; RFC 9530 Content-Digest &bull; Outbox &amp; DLQ</div>
+        <h1>WebhookRelay Pro v1.0.0</h1>
+        <p>
+          Zero-runtime-dependency TypeScript outbound webhook engine for SaaS, fintech, and AI platforms.
+          Ships normative RFC 9421 Ed25519 &amp; HMAC-SHA256 signatures, RFC 9530 <code>Content-Digest</code>,
+          byte-level IPv4/IPv6 + DNS-rebinding SSRF guard, per-endpoint circuit breakers, exponential backoff,
+          durable transactional outbox, and DLQ replay.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>RFC 9421</strong><span>Ed25519 &amp; HMAC</span></div>
+          <div class="stat"><strong>16 / 16</strong><span>Security Evals</span></div>
+          <div class="stat"><strong>0 Runtime Deps</strong><span>Node 20+ Pure TS</span></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#studio">Launch Interactive Studio</a>
+          <a class="btn btn-gold" href="#pricing">Get Commercial Kit ($49)</a>
+          <a class="btn btn-ghost" href="#evals">16-Vector Suite</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-art" src="./webhookrelay-hero.webp" alt="WebhookRelay Pro RFC 9421 outbound webhook relay and circuit breaker" />
+      </div>
+    </section>
+
+    <section class="card" id="studio">
+      <div class="section-head">
+        <h2>Interactive RFC 9421, Circuit Breaker &amp; Outbox Studio</h2>
+        <span class="badge badge-warn">Browser HMAC-SHA256 Sim &bull; Server/ uses real Node Ed25519 &amp; Live Fetch</span>
+      </div>
+      <div class="preset-bar">
+        <button id="btn-sign" class="btn-pill active" type="button">1. Sign &amp; Verify RFC 9421</button>
+        <button id="btn-tamper" class="btn-pill attack" type="button">2. Body Digest &amp; Path Tamper</button>
+        <button id="btn-ssrf" class="btn-pill attack" type="button">3. IMDS &amp; ::ffff SSRF Block</button>
+        <button id="btn-circuit" class="btn-pill attack" type="button">4. Circuit Breaker OPEN/CLOSE</button>
+        <button id="btn-dlq" class="btn-pill" type="button">5. Exhausted Retry &rarr; DLQ Replay</button>
+        <button id="btn-idem" class="btn-pill" type="button">6. Outbox Idempotency Dedup</button>
+        <button id="btn-verify-chain" class="btn-pill" type="button">Verify Audit Chain</button>
+      </div>
+      <div class="status-strip">
+        <span>Delivered: <strong id="st-del">0</strong></span>
+        <span>DLQ Items: <strong id="st-dlq">0</strong></span>
+        <span>Circuit State: <strong id="st-cb">CLOSED</strong></span>
+        <span>Audit Chain: <strong id="chain-badge">Ready</strong></span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="code-label"><span>RFC 9421 Signature Base / Outbox Request</span><span>Normative Wire Format</span></div>
+          <pre id="req-view" class="box"></pre>
+        </div>
+        <div>
+          <div class="code-label"><span>Relay Engine &amp; Verifier Verdict</span><span>Fail-Closed</span></div>
+          <pre id="res-view" class="box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="evals">
+      <div class="section-head">
+        <h2>16-Vector RFC 9421, SSRF &amp; Outbox Security Eval Harness</h2>
+        <div>
+          <span id="eval-summary-badge" class="badge badge-pass">Running...</span>
+          <button id="btn-rerun-evals" class="btn-pill" type="button">Re-Run All 16</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Scenario</th>
+              <th>Status</th>
+              <th>Verified Detail</th>
+            </tr>
+          </thead>
+          <tbody id="eval-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="pricing">
+      <h2>Commercial Source License — One-Time Purchase, Own Forever</h2>
+      <p style="color: var(--muted); font-size: 13px; margin: 0 0 12px;">
+        Replace recurring webhook-as-a-service bills with a self-hosted, zero-dependency TypeScript engine you own forever.
+        Includes full Server, white-label Playground + editable PlaygroundSource, Dockerfile, 16-vector CI eval suite, and offline HTML documentation.
+        Direct storefront checkout links are being published; use the request buttons below to open a checkout request issue.
+      </p>
+      <div class="tiers">
+        <div class="tier">
+          <div>
+            <div class="eyebrow">Indie Commercial</div>
+            <div class="tier-price">$49 <small>one-time</small></div>
+            <ul>
+              <li>1 developer seat, 1 commercial product, API, or SaaS</li>
+              <li>Normative RFC 9421 (Ed25519 &amp; HMAC-SHA256) + RFC 9530 Content-Digest</li>
+              <li>Byte-level IPv4/IPv6 + DNS-rebinding SSRF guard + <code>redirect: "error"</code></li>
+              <li>Per-endpoint Circuit Breaker, exponential backoff &amp; DLQ replay</li>
+              <li>16-vector security eval suite &amp; white-label Playground source</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=WebhookRelay%20Pro%20Indie%20Commercial%20Checkout%20Request&amp;body=Tier:%20Indie%20Commercial%20($49)" target="_blank" rel="noopener">Request Indie License ($49)</a>
+        </div>
+        <div class="tier featured">
+          <div>
+            <div class="eyebrow">Team / Agency Extended</div>
+            <div class="tier-price">$129 <small>one-time</small></div>
+            <ul>
+              <li>Unlimited developer seats &amp; unlimited commercial / client deployments</li>
+              <li>Full white-label rebranding across PlaygroundSource &amp; Server</li>
+              <li>Atomic restart persistence, key-rotation JWKS &amp; audit chain</li>
+              <li>Docker Compose + CI-ready <code>npm test</code> &amp; <code>npm run eval</code></li>
+              <li>Zero per-event fees or third-party webhook lock-in</li>
+            </ul>
+          </div>
+          <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=WebhookRelay%20Pro%20Team%20Extended%20Checkout%20Request&amp;body=Tier:%20Team%20Extended%20($129)" target="_blank" rel="noopener">Request Team Extended ($129)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>WebhookRelay Pro v1.0.0 &bull; Zero-Dependency RFC 9421, RFC 9530 &amp; Durable Outbox Engine</footer>
+  </div>
+</body>
+</html>
