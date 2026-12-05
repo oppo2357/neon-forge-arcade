@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku Synth: Neon Logic</title>
+    <script type="module" crossorigin src="./assets/index-BXC_oAtr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-AC-3sj3S.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="hud" aria-label="Sudoku Synth HUD">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">9</span>
+          <span class="title">SUDOKU SYNTH</span>
+          <span id="storage-pill" class="pill pill-warn hidden" role="status">Save Disabled</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="lbl">SCORE</span><span id="hud-score" class="val gold">0</span></div>
+          <div class="stat"><span class="lbl">TIME</span><span id="hud-time" class="val accent">00:00</span></div>
+          <div class="stat"><span class="lbl">ERRORS</span><span id="hud-mistakes" class="val pink">0/3</span></div>
+          <div class="stat"><span class="lbl">STREAK</span><span id="hud-streak" class="val">0</span></div>
+        </div>
+
+        <div class="controls">
+          <select id="sel-diff" class="select-diff" aria-label="Difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+            <option value="daily">Daily</option>
+          </select>
+          <button id="btn-sound" class="btn" type="button">Sound: On</button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-new" class="btn" type="button">New</button>
+        </div>
+      </header>
+
+      <main class="stage-wrap">
+        <div class="play-area" id="play-area">
+          <div class="board-col">
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+              Select a cell or lock a digit to begin.
+            </div>
+            <div id="sudoku-grid" class="sudoku-grid" role="grid" aria-label="9 by 9 Sudoku board"></div>
+          </div>
+
+          <aside class="pad-col" aria-label="Controls and number pad">
+            <div class="tool-row">
+              <button id="btn-undo" class="tool-btn" type="button" title="Undo (Z)">Undo</button>
+              <button id="btn-erase" class="tool-btn" type="button" title="Erase (Del)">Erase</button>
+              <button id="btn-notes" class="tool-btn" type="button" title="Pencil Notes (N)" aria-pressed="false">Notes: Off</button>
+              <button id="btn-lock" class="tool-btn" type="button" title="Digit-First Lock (L)" aria-pressed="false">Lock: Off</button>
+              <button id="btn-hint" class="tool-btn tool-hint" type="button" title="Smart Hint (H)">Hint (3)</button>
+            </div>
+
+            <div id="numpad" class="numpad" role="group" aria-label="Digits 1 to 9"></div>
+
+            <div class="meta-card">
+              <div class="meta-row"><span>BEST SCORE</span><strong id="meta-best" class="gold">0</strong></div>
+              <div class="meta-row"><span>SOLVED</span><strong id="meta-solved" class="accent">0</strong></div>
+              <div class="meta-row"><span>KEYS</span><span class="muted">1–9 · Shift+1–9 Notes · N · Z</span></div>
+            </div>
+          </aside>
+
+          <!-- Start Overlay -->
+          <div id="overlay-start" class="overlay">
+            <div class="card-modal">
+              <div class="kicker">NEON FORGE ARCADE</div>
+              <h1>SUDOKU SYNTH: NEON LOGIC</h1>
+              <p class="desc">
+                Unique-solution 9×9 logic puzzles with <strong>Hybrid Cell-First &amp; Digit-First</strong> input, smart <strong>Auto-Clear Pencil Notes</strong>, 4 difficulty tiers, and a deterministic <strong>Daily Board</strong>.
+              </p>
+              <div class="diff-pills" id="start-diffs">
+                <button class="pill-btn" data-diff="easy" type="button">Easy</button>
+                <button class="pill-btn is-active" data-diff="medium" type="button">Medium</button>
+                <button class="pill-btn" data-diff="hard" type="button">Hard</button>
+                <button class="pill-btn" data-diff="expert" type="button">Expert</button>
+                <button class="pill-btn pill-daily" data-diff="daily" type="button">Daily</button>
+              </div>
+              <button id="btn-play" class="btn-primary" type="button">PLAY NOW</button>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="overlay hidden">
+            <div class="card-modal card-sm">
+              <div class="kicker">BOARD HIDDEN</div>
+              <h2>PAUSED</h2>
+              <p class="desc">Timer is paused while the grid is hidden.</p>
+              <div class="btn-row">
+                <button id="btn-resume" class="btn-primary" type="button">RESUME</button>
+                <button id="btn-pause-new" class="btn-secondary" type="button">NEW PUZZLE</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Victory / Game Over Overlay -->
+          <div id="overlay-end" class="overlay hidden">
+            <div class="card-modal card-sm">
+              <div id="end-kicker" class="kicker">PUZZLE SOLVED!</div>
+              <h2 id="end-title">SYNTH COMPLETE</h2>
+              <div class="summary-grid">
+                <div class="sum-cell"><span class="lbl">SCORE</span><span id="sum-score" class="val gold">0</span></div>
+                <div class="sum-cell"><span class="lbl">BEST</span><span id="sum-best" class="val accent">0</span></div>
+                <div class="sum-cell"><span class="lbl">TIME</span><span id="sum-time" class="val">00:00</span></div>
+                <div class="sum-cell"><span class="lbl">DIFFICULTY</span><span id="sum-diff" class="val pink">Medium</span></div>
+              </div>
+              <div class="btn-row">
+                <button id="btn-again" class="btn-primary" type="button">PLAY AGAIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
