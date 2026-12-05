@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nonogram Synth: Neon Picross</title>
+    <script type="module" crossorigin src="./assets/index-B4Y282a3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BlJpJ8jR.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="hud">
+        <div class="brand-wrap">
+          <div class="logo-dot" aria-hidden="true">■</div>
+          <div class="brand-title">NONOGRAM SYNTH</div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat"><span class="stat-label">SCORE</span><span id="hud-score" class="stat-val gold">0</span></div>
+          <div class="stat"><span class="stat-label">TIME</span><span id="hud-time" class="stat-val cyan">00:00</span></div>
+          <div class="stat"><span class="stat-label">DONE</span><span id="hud-progress" class="stat-val">0%</span></div>
+          <div class="stat"><span class="stat-label">ERRORS</span><span id="hud-errors" class="stat-val rose">0</span></div>
+        </div>
+        <div class="hud-actions">
+          <select id="sel-mode" class="ctl-select" aria-label="Grid size and mode">
+            <option value="5">5×5 Quick</option>
+            <option value="10" selected>10×10 Classic</option>
+            <option value="15">15×15 Master</option>
+            <option value="daily">Daily 10×10</option>
+          </select>
+          <button id="btn-mute" class="ctl-btn" type="button" aria-pressed="false">Sound: On</button>
+          <button id="btn-pause" class="ctl-btn" type="button">Pause</button>
+          <button id="btn-new" class="ctl-btn" type="button">New</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <section class="board-pane">
+          <div id="toast-bar" class="toast-bar" aria-live="polite"></div>
+          <div class="puzzle-shell" id="puzzle-shell">
+            <div class="corner-cell" id="corner-cell" aria-hidden="true">
+              <span id="puzzle-badge">10×10</span>
+            </div>
+            <div id="col-clues" class="col-clues" aria-label="Column clues"></div>
+            <div id="row-clues" class="row-clues" aria-label="Row clues"></div>
+            <div id="grid" class="grid" role="grid" aria-label="Nonogram puzzle grid"></div>
+          </div>
+        </section>
+
+        <aside class="controls-pane">
+          <div class="tool-toggle" role="group" aria-label="Paint tool">
+            <button id="btn-tool-fill" class="tool-btn active" type="button" aria-pressed="true">■ Fill (F)</button>
+            <button id="btn-tool-cross" class="tool-btn" type="button" aria-pressed="false">× Cross (X)</button>
+          </div>
+
+          <div class="util-row">
+            <button id="btn-undo" class="act-btn" type="button">Undo</button>
+            <button id="btn-autox" class="act-btn active" type="button" aria-pressed="true">Auto-X: On</button>
+          </div>
+          <div class="util-row">
+            <button id="btn-check" class="act-btn" type="button">Check</button>
+            <button id="btn-hint" class="act-btn hint-btn" type="button">Hint (3)</button>
+          </div>
+
+          <div class="meta-card">
+            <div class="meta-row"><span>PUZZLE</span><strong id="meta-title" class="cyan">—</strong></div>
+            <div class="meta-row"><span>BEST SCORE</span><strong id="meta-best" class="gold">0</strong></div>
+            <div class="meta-row"><span>SOLVED</span><strong id="meta-solved" class="cyan">0</strong></div>
+            <div class="meta-row"><span>DRAG</span><span>Axis-locked · Right-click ×</span></div>
+            <div class="meta-row"><span>KEYS</span><span>Arrows · Space ■ · X × · Z</span></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="overlay-title" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="title-h1">
+      <div class="modal">
+        <div class="modal-kicker">NEON FORGE ARCADE · LOGIC PICROSS</div>
+        <h1 id="title-h1">NONOGRAM SYNTH</h1>
+        <p class="modal-sub">
+          Reveal glowing neon mosaics on <strong>100% logic-solvable</strong> unique-solution boards — zero guessing required. Drag with automatic row/column axis lock, Auto-X line completion, and smart DP logic hints.
+        </p>
+        <div class="mode-pills" role="group" aria-label="Select grid mode">
+          <button class="mode-pill" data-mode="5" type="button" aria-pressed="false">5×5 Quick</button>
+          <button class="mode-pill active" data-mode="10" type="button" aria-pressed="true">10×10 Classic</button>
+          <button class="mode-pill" data-mode="15" type="button" aria-pressed="false">15×15 Master</button>
+          <button class="mode-pill" data-mode="daily" type="button" aria-pressed="false">Daily 10×10</button>
+        </div>
+        <button id="btn-play" class="primary-btn" type="button">Play Nonogram</button>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-h2">
+      <div class="modal">
+        <div class="modal-kicker">PAUSED</div>
+        <h2 id="pause-h2">Grid Hidden</h2>
+        <p class="modal-sub">Timer paused cleanly. Your cells and marks are safe.</p>
+        <div class="modal-btns">
+          <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+          <button id="btn-pause-new" class="ctl-btn" type="button">New Puzzle</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-end" class="overlay" role="dialog" aria-modal="true" aria-labelledby="end-h2">
+      <div class="modal">
+        <div id="end-kicker" class="modal-kicker">MOSAIC COMPLETE</div>
+        <h2 id="end-h2">Puzzle Solved!</h2>
+        <canvas id="end-preview" class="end-preview" width="140" height="140" aria-label="Completed pixel mosaic"></canvas>
+        <p id="end-sub" class="modal-sub"></p>
+        <div class="end-stats">
+          <div><span>SCORE</span><strong id="end-score" class="gold">0</strong></div>
+          <div><span>TIME</span><strong id="end-time" class="cyan">00:00</strong></div>
+          <div><span>ACCURACY</span><strong id="end-acc">100%</strong></div>
+        </div>
+        <div class="modal-btns">
+          <button id="btn-again" class="primary-btn" type="button">Next Puzzle</button>
+          <button id="btn-end-daily" class="ctl-btn" type="button">Daily 10×10</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
