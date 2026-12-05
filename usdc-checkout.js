@@ -407,17 +407,19 @@
   function wirePage() {
     injectStyles();
     const slug = detectProductSlug();
-    // Gate demo_visit behind a real user gesture (or explicit playwright-verify) so link-preview bots don't pollute funnel metrics
+    // Gate demo_visit behind a trusted real user gesture (or explicit playwright-verify) so link-preview bots don't pollute funnel metrics
     let visitSent = false;
-    function fireHumanVisit() {
+    function fireHumanVisit(ev) {
       if (visitSent) return;
+      if (ev && ev.isTrusted === false) return;
+      if (/Edge\/12\.246/i.test(navigator.userAgent || "")) return;
       visitSent = true;
       sendTelemetry("demo_visit", slug);
     }
     const refTag = getRefTag();
     if (refTag === "playwright-verify") {
       fireHumanVisit();
-    } else if (!navigator.webdriver) {
+    } else if (!navigator.webdriver && !/Edge\/12\.246/i.test(navigator.userAgent || "")) {
       ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (evName) {
         window.addEventListener(evName, fireHumanVisit, { once: true, passive: true });
       });
