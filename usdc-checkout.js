@@ -407,7 +407,21 @@
   function wirePage() {
     injectStyles();
     const slug = detectProductSlug();
-    sendTelemetry("demo_visit", slug);
+    // Gate demo_visit behind a real user gesture (or explicit playwright-verify) so link-preview bots don't pollute funnel metrics
+    let visitSent = false;
+    function fireHumanVisit() {
+      if (visitSent) return;
+      visitSent = true;
+      sendTelemetry("demo_visit", slug);
+    }
+    const refTag = getRefTag();
+    if (refTag === "playwright-verify") {
+      fireHumanVisit();
+    } else if (!navigator.webdriver) {
+      ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (evName) {
+        window.addEventListener(evName, fireHumanVisit, { once: true, passive: true });
+      });
+    }
 
     document.querySelectorAll("[data-usdc-sku]").forEach(function (el) {
       el.addEventListener("click", function (e) {
