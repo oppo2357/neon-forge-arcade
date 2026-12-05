@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuthGate Pro v1.0.0 — OAuth 2.1, RFC 9449 DPoP &amp; WebAuthn Level 3 Kit</title>
+  <script type="module" crossorigin src="./assets/index-BMLxgSEy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BFhksDJM.css">
+</head>
+<body>
+  <div class="wrap">
+    <section class="card hero">
+      <div>
+        <div class="eyebrow">OAuth 2.1 PKCE S256 &bull; RFC 9449 DPoP &bull; RFC 9728 &bull; W3C WebAuthn Level 3</div>
+        <h1>AuthGate Pro v1.0.0</h1>
+        <p>
+          Zero-runtime-dependency TypeScript authentication &amp; authorization kit for MCP servers, AI agent gateways, and enterprise SaaS.
+          Ships mandatory S256 PKCE, RFC 8707 resource indicators, RFC 9449 DPoP sender-constrained tokens,
+          rotating refresh token family reuse revocation, and W3C WebAuthn Level 3 passkey verification.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>4 RFC/W3C</strong><span>Normative Specs</span></div>
+          <div class="stat"><strong>16 / 16</strong><span>Security Evals</span></div>
+          <div class="stat"><strong>0 Runtime Deps</strong><span>Node 20+ Pure TS</span></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#studio">Launch Interactive Studio</a>
+          <a class="btn btn-gold" href="#pricing">Get Commercial Kit ($49)</a>
+          <a class="btn btn-ghost" href="#evals">16-Vector Suite</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-art" src="./authgate-hero.webp" alt="AuthGate Pro OAuth 2.1 DPoP and Passkey cryptographic gateway" />
+      </div>
+    </section>
+
+    <section class="card" id="studio">
+      <div class="section-head">
+        <h2>Interactive OAuth 2.1, DPoP &amp; WebAuthn Studio</h2>
+        <span class="badge badge-warn">Browser Studio Sim &bull; Server/ uses real Node Ed25519 &amp; ES256</span>
+      </div>
+      <div class="preset-bar">
+        <button id="btn-oauth" class="btn-pill active" type="button">1. OAuth 2.1 PKCE + DPoP</button>
+        <button id="btn-pkce-atk" class="btn-pill attack" type="button">2. PKCE Plain &amp; Redirect Attack</button>
+        <button id="btn-dpop-atk" class="btn-pill attack" type="button">3. Stolen DPoP Downgrade</button>
+        <button id="btn-reuse" class="btn-pill attack" type="button">4. Refresh Reuse Revocation</button>
+        <button id="btn-webauthn" class="btn-pill" type="button">5. WebAuthn L3 &amp; Clone Block</button>
+        <button id="btn-meta" class="btn-pill" type="button">6. RFC 8414 / 9728 Discovery</button>
+        <button id="btn-verify-chain" class="btn-pill" type="button">Verify Audit Chain</button>
+      </div>
+      <div class="status-strip">
+        <span>Active Families: <strong id="st-fam">0</strong></span>
+        <span>Revoked Families: <strong id="st-rev">0</strong></span>
+        <span>Passkey signCount: <strong id="st-sc">1</strong></span>
+        <span>Audit Chain: <strong id="chain-badge">Ready</strong></span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="code-label"><span>Protocol Request / Proof Artifact</span><span>Normative Wire Flow</span></div>
+          <pre id="req-view" class="box"></pre>
+        </div>
+        <div>
+          <div class="code-label"><span>AuthGate Verifier Verdict</span><span>Fail-Closed</span></div>
+          <pre id="res-view" class="box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="evals">
+      <div class="section-head">
+        <h2>16-Vector OAuth 2.1, DPoP &amp; WebAuthn Security Eval Harness</h2>
+        <div>
+          <span id="eval-summary-badge" class="badge badge-pass">Running...</span>
+          <button id="btn-rerun-evals" class="btn-pill" type="button">Re-Run All 16</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Scenario</th>
+              <th>Status</th>
+              <th>Verified Detail</th>
+            </tr>
+          </thead>
+          <tbody id="eval-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="pricing">
+      <h2>Commercial Source License — One-Time Purchase, Own Forever</h2>
+      <p style="color: var(--muted); font-size: 13px; margin: 0 0 12px;">
+        Own your entire OAuth 2.1 + DPoP + Passkey auth stack with zero MAU tax, zero vendor lock-in, and zero runtime dependencies.
+        Includes full TypeScript Server, white-label Playground + editable PlaygroundSource, Dockerfile, 16-vector CI eval suite, and offline HTML documentation.
+        Direct storefront checkout links are being published; use the request buttons below to open a checkout request issue.
+      </p>
+      <div class="tiers">
+        <div class="tier">
+          <div>
+            <div class="eyebrow">Indie Commercial</div>
+            <div class="tier-price">$49 <small>one-time</small></div>
+            <ul>
+              <li>1 developer seat, 1 commercial product, MCP server, or SaaS</li>
+              <li>Real Node 20+ Ed25519 &amp; ES256 (P-256) OAuth 2.1 + RFC 9449 DPoP</li>
+              <li>RFC 9728 Protected Resource + RFC 8414 AS Metadata + ETag JWKS</li>
+              <li>W3C WebAuthn Level 3 assertion verifier with clone detection</li>
+              <li>16-vector security eval suite &amp; white-label Playground source</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=AuthGate%20Pro%20Indie%20Commercial%20Checkout%20Request&amp;body=Tier:%20Indie%20Commercial%20($49)" target="_blank" rel="noopener">Request Indie License ($49)</a>
+        </div>
+        <div class="tier featured">
+          <div>
+            <div class="eyebrow">Team / Agency Extended</div>
+            <div class="tier-price">$129 <small>one-time</small></div>
+            <ul>
+              <li>Unlimited developer seats &amp; unlimited commercial / client deployments</li>
+              <li>Full white-label rebranding across PlaygroundSource &amp; Server</li>
+              <li>Multi-client OAuth 2.1 + atomic restart persistence &amp; audit chain</li>
+              <li>Docker Compose + CI-ready <code>npm test</code> &amp; <code>npm run eval</code></li>
+              <li>Zero recurring MAU fees or third-party auth lock-in</li>
+            </ul>
+          </div>
+          <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=AuthGate%20Pro%20Team%20Extended%20Checkout%20Request&amp;body=Tier:%20Team%20Extended%20($129)" target="_blank" rel="noopener">Request Team Extended ($129)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>AuthGate Pro v1.0.0 &bull; Zero-Dependency OAuth 2.1, RFC 9449 DPoP &amp; W3C WebAuthn Level 3 Kit</footer>
+  </div>
+</body>
+</html>
