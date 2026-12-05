@@ -135,9 +135,7 @@
           Includes full zero-dependency TypeScript <code>Server/</code> (Node HTTP + Web Fetch
           Edge adapter + Facilitator client + locked <code>package-lock.json</code> + Docker +
           16-vector CLI eval harness + Node tests), pre-built interactive <code>Playground/</code>,
-          and offline <code>Documentation/index.html</code>. Direct storefront checkout links are
-          being published; use the request buttons below to open a checkout request issue.
-        </p>
+          and offline <code>Documentation/index.html</code>. Instant private ZIP fulfillment powered by Base Mainnet USDC (3-block on-chain verification, ~6s, disconnect-safe recovery).</p>
         <div class="tiers">
           <div class="tier">
             <div>
@@ -152,13 +150,7 @@
                 <li>Deploy across 1 commercial API, SaaS, or MCP monetization service</li>
               </ul>
             </div>
-            <a
-              class="btn btn-primary"
-              href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Checkout+Request:+PayWall402+Pro+Indie+License+($49)"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Request Indie Checkout Link ($49) →</a
-            >
+            <button type="button" class="btn btn-primary" data-usdc-sku="paywall402-indie" data-usdc-title="PayWall402 Pro — Indie License" data-usdc-price="49">Buy Instantly with Base USDC ($49) →</button>
           </div>
           <div class="tier featured">
             <div>
@@ -173,13 +165,7 @@
                 <li>White-label rights for the interactive x402 Browser Inspector</li>
               </ul>
             </div>
-            <a
-              class="btn btn-gold"
-              href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Checkout+Request:+PayWall402+Pro+Team+License+($129)"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Request Team Checkout Link ($129) →</a
-            >
+            <button type="button" class="btn btn-gold" data-usdc-sku="paywall402-team" data-usdc-title="PayWall402 Pro — Team License" data-usdc-price="129">Buy Team License with Base USDC ($129) →</button>
           </div>
         </div>
       </section>
@@ -188,5 +174,6 @@
         PayWall402 Pro v1.0.0 · 100% Pure TypeScript · Zero Runtime Dependencies · x402 V2 CAIP-2 Spec
       </footer>
     </main>
+    <script src="../usdc-checkout.js" defer></script>
   </body>
 </html>

@@ -98,8 +98,7 @@
         <div class="kicker">COMMERCIAL SOURCE KIT · DIRECT-SALE &amp; ENVATO READY</div>
         <h2>Direct-Sale Commercial License Tiers</h2>
         <p class="sub-note">
-          Includes full TypeScript <code>Server/</code> (Stdio + Streamable HTTP + Dockerfile + <code>package-lock.json</code> + 16-vector CLI eval harness + Node tests), interactive <code>Playground/</code>, and offline <code>Documentation/index.html</code>. Direct storefront checkout links are being published; use the request buttons below to receive a checkout link (opens a public GitHub issue).
-        </p>
+          Includes full TypeScript <code>Server/</code> (Stdio + Streamable HTTP + Dockerfile + <code>package-lock.json</code> + 16-vector CLI eval harness + Node tests), interactive <code>Playground/</code>, and offline <code>Documentation/index.html</code>. Instant private ZIP fulfillment powered by Base Mainnet USDC (3-block on-chain verification, ~6s, disconnect-safe recovery).</p>
         <div class="tiers">
           <div class="tier">
             <div class="kicker">INDIE COMMERCIAL LICENSE</div>
@@ -110,7 +109,7 @@
               <li>16-vector CLI &amp; browser adversarial eval harness</li>
               <li>Deploy across 1 owned product or commercial SaaS service</li>
             </ul>
-            <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=ForgeMCP+Pro+License+Inquiry+%E2%80%94+Indie+%28%2439%29&body=Hi%2C+please+share+the+Indie+Commercial+License+%28%2439%29+checkout+link+for+ForgeMCP+Pro." target="_blank" rel="noopener">Request Indie Checkout Link ($39) →</a>
+            <button type="button" class="btn btn-primary" data-usdc-sku="forgemcp-indie" data-usdc-title="ForgeMCP Pro — Indie License" data-usdc-price="39">Buy Instantly with Base USDC ($39) →</button>
           </div>
           <div class="tier featured">
             <div class="kicker gold">TEAM / AGENCY LICENSE</div>
@@ -121,12 +120,13 @@
               <li>Unlimited developer seats within your organization or agency</li>
               <li>Full interactive Browser Inspector + white-label customization rights</li>
             </ul>
-            <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=ForgeMCP+Pro+License+Inquiry+%E2%80%94+Team+%28%2499%29&body=Hi%2C+please+share+the+Team%2FAgency+License+%28%2499%29+checkout+link+for+ForgeMCP+Pro." target="_blank" rel="noopener">Request Team Checkout Link ($99) →</a>
+            <button type="button" class="btn btn-gold" data-usdc-sku="forgemcp-team" data-usdc-title="ForgeMCP Pro — Team License" data-usdc-price="99">Buy Team License with Base USDC ($99) →</button>
           </div>
         </div>
       </section>
 
       <footer>ForgeMCP Pro v1.0.0 · 100% Pure TypeScript · Zero Runtime Dependencies · MCP 2026-07-28 Stateless Spec</footer>
     </div>
+    <script src="../usdc-checkout.js" defer></script>
   </body>
 </html>

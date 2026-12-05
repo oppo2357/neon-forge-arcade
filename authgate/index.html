@@ -95,8 +95,7 @@
       <p style="color: var(--muted); font-size: 13px; margin: 0 0 12px;">
         Own your entire OAuth 2.1 + DPoP + Passkey auth stack with zero MAU tax, zero vendor lock-in, and zero runtime dependencies.
         Includes full TypeScript Server, white-label Playground + editable PlaygroundSource, Dockerfile, 16-vector CI eval suite, and offline HTML documentation.
-        Direct storefront checkout links are being published; use the request buttons below to open a checkout request issue.
-      </p>
+        Instant private ZIP fulfillment powered by Base Mainnet USDC (3-block on-chain verification, ~6s, disconnect-safe recovery).</p>
       <div class="tiers">
         <div class="tier">
           <div>
@@ -110,7 +109,7 @@
               <li>16-vector security eval suite &amp; white-label Playground source</li>
             </ul>
           </div>
-          <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=AuthGate%20Pro%20Indie%20Commercial%20Checkout%20Request&amp;body=Tier:%20Indie%20Commercial%20($49)" target="_blank" rel="noopener">Request Indie License ($49)</a>
+          <button type="button" class="btn btn-primary" data-usdc-sku="authgate-indie" data-usdc-title="AuthGate Pro — Indie License" data-usdc-price="49">Buy Instantly with Base USDC ($49) →</button>
         </div>
         <div class="tier featured">
           <div>
@@ -124,12 +123,13 @@
               <li>Zero recurring MAU fees or third-party auth lock-in</li>
             </ul>
           </div>
-          <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=AuthGate%20Pro%20Team%20Extended%20Checkout%20Request&amp;body=Tier:%20Team%20Extended%20($129)" target="_blank" rel="noopener">Request Team Extended ($129)</a>
+          <button type="button" class="btn btn-gold" data-usdc-sku="authgate-team" data-usdc-title="AuthGate Pro — Team License" data-usdc-price="129">Buy Team License with Base USDC ($129) →</button>
         </div>
       </div>
     </section>
 
     <footer>AuthGate Pro v1.0.0 &bull; Zero-Dependency OAuth 2.1, RFC 9449 DPoP &amp; W3C WebAuthn Level 3 Kit</footer>
   </div>
-</body>
+  <script src="../usdc-checkout.js" defer></script>
+  </body>
 </html>
