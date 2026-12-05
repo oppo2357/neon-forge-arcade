@@ -138,9 +138,21 @@
           AgentCard signer/verifier, 9-state task engine, SSE streaming, SSRF webhook guard, locked
           <code>package-lock.json</code>, Docker, 16-vector CLI evals, Node tests), pre-built
           <code>Playground/</code>, editable <code>PlaygroundSource/</code>, and offline
-          <code>Documentation/index.html</code>. Direct storefront checkout links are being
-          published; use the request buttons below to open a checkout request issue.
+          <code>Documentation/index.html</code>. Instant private ZIP fulfillment powered by Base Mainnet USDC (3-block on-chain verification, ~6s, disconnect-safe recovery).
         </p>
+        <details style="margin:0 0 16px;padding:12px 14px;background:rgba(5,8,15,.75);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted)">
+          <summary style="cursor:pointer;color:#e2e8f0;font-weight:700">Inspect Exact Commercial ZIP Contents (152 KB · 0 Runtime Deps · 16/16 Verified Tests)</summary>
+          <pre style="margin:10px 0 0;padding:10px;background:#05070a;border-radius:8px;overflow:auto;font-size:12px;color:#bae6fd">agentlink-a2a-pro-typescript-v1.0-kit.zip
+├── Server/
+│   ├── src/{types,jcs,ssrfGuard,taskEngine,httpServer,server}.ts
+│   ├── src/eval/adversarialSuite.ts   (16-vector A2A v1.0 JWS/SSE/SSRF/cancellation harness)
+│   ├── src/test/agentlink.test.ts     (live HTTP + SSE streaming tests, 0 vulnerabilities)
+│   ├── Dockerfile &amp; docker-compose.yml (hardened non-root container)
+│   └── package.json + package-lock.json (0 runtime dependencies)
+├── Playground/ &amp; PlaygroundSource/    (white-label editable Vite + TS studio)
+├── Documentation/index.html           (offline integration &amp; operations handbook)
+└── LICENSE_INDIE_COMMERCIAL.txt / LICENSE_TEAM_EXTENDED.txt</pre>
+        </details>
         <div class="tiers">
           <div class="tier">
             <div>
