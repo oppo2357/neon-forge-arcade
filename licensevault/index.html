@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LicenseVault Pro v1.0.0 — Offline Ed25519 Licensing &amp; 4-Provider Webhook Kit</title>
+  <script type="module" crossorigin src="./assets/index-BRSHCqep.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BDAlKy1y.css">
+</head>
+<body>
+  <div class="wrap">
+    <section class="card hero">
+      <div>
+        <div class="eyebrow">Ed25519 Offline Licensing &bull; Stripe / Paddle / Lemon Squeezy / Standard Webhooks</div>
+        <h1>LicenseVault Pro v1.0.0</h1>
+        <p>
+          Zero-runtime-dependency TypeScript kit for self-hosted SaaS, CLI, desktop, and AI dev-tool licensing.
+          Ships offline <code>LV1.</code> Ed25519 token verification, key rotation, monotonic signed CRLs,
+          exact raw-byte HMAC verifiers for all 4 billing providers, atomic idempotency dedup, and a 16-vector security eval harness.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>4 Providers</strong><span>Raw-Byte HMAC</span></div>
+          <div class="stat"><strong>16 / 16</strong><span>Security Evals</span></div>
+          <div class="stat"><strong>0 Runtime Deps</strong><span>Node 20+ Pure TS</span></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#studio">Launch Interactive Studio</a>
+          <a class="btn btn-gold" href="#pricing">Get Commercial Kit ($39)</a>
+          <a class="btn btn-ghost" href="#evals">16-Vector Suite</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-art" src="./licensevault-hero.webp" alt="LicenseVault Pro offline cryptographic licensing architecture" />
+      </div>
+    </section>
+
+    <section class="card" id="studio">
+      <div class="section-head">
+        <h2>Interactive Offline Licensing &amp; Webhook Studio</h2>
+        <span class="badge badge-warn">Browser HMAC-SHA256 Sim &bull; Server/ uses real Node Ed25519</span>
+      </div>
+      <div class="preset-bar">
+        <button id="btn-issue" class="btn-pill active" type="button">1. Issue &amp; Verify LV1</button>
+        <button id="btn-tamper" class="btn-pill attack" type="button">2. Seat Tamper Attack</button>
+        <button id="btn-stripe" class="btn-pill" type="button">3. Stripe Raw-Byte + Drift</button>
+        <button id="btn-multi" class="btn-pill" type="button">4. Paddle + LS + StdWebhooks</button>
+        <button id="btn-dedup" class="btn-pill" type="button">5. Webhook Retry Dedup</button>
+        <button id="btn-crl" class="btn-pill attack" type="button">6. Refund CRL &amp; Rollback</button>
+        <button id="btn-verify-chain" class="btn-pill" type="button">Verify Audit Chain</button>
+      </div>
+      <div class="status-strip">
+        <span>Active Licenses: <strong id="st-lic">0</strong></span>
+        <span>Revoked CRL: <strong id="st-crl">v1 (0)</strong></span>
+        <span>Webhook Events: <strong id="st-evt">0</strong></span>
+        <span>Audit Chain: <strong id="chain-badge">Ready</strong></span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="code-label"><span>Input Artifact / Webhook Envelope</span><span>Exact Raw Bytes</span></div>
+          <pre id="req-view" class="box"></pre>
+        </div>
+        <div>
+          <div class="code-label"><span>Verifier &amp; Entitlement Verdict</span><span>Fail-Closed</span></div>
+          <pre id="res-view" class="box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="evals">
+      <div class="section-head">
+        <h2>16-Vector Licensing &amp; Webhook Security Eval Harness</h2>
+        <div>
+          <span id="eval-summary-badge" class="badge badge-pass">Running...</span>
+          <button id="btn-rerun-evals" class="btn-pill" type="button">Re-Run All 16</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Scenario</th>
+              <th>Status</th>
+              <th>Verified Detail</th>
+            </tr>
+          </thead>
+          <tbody id="eval-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="pricing">
+      <h2>Commercial Source License — One-Time Purchase, Own Forever</h2>
+      <p style="color: var(--muted); font-size: 13px; margin: 0 0 12px;">
+        Stop paying 5%–10% recurring licensing SaaS fees or fighting brittle webhook glue code.
+        Includes full TypeScript Server, white-label Playground + editable PlaygroundSource, Dockerfile, 16-vector CI eval suite, and offline HTML documentation.
+        Direct storefront checkout links are being published; use the request buttons below to open a checkout request issue.
+      </p>
+      <div class="tiers">
+        <div class="tier">
+          <div>
+            <div class="eyebrow">Indie Commercial</div>
+            <div class="tier-price">$39 <small>one-time</small></div>
+            <ul>
+              <li>1 developer seat, 1 commercial product or SaaS</li>
+              <li>Real Node 20+ Ed25519 <code>LV1.</code> offline license issuer &amp; verifier</li>
+              <li>Raw-byte Stripe, Paddle, Lemon Squeezy &amp; Standard Webhooks verifiers</li>
+              <li>Signed monotonic CRL + atomic webhook idempotency ledger</li>
+              <li>16-vector security eval suite &amp; white-label Playground source</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=LicenseVault%20Pro%20Indie%20Commercial%20Checkout%20Request&amp;body=Tier:%20Indie%20Commercial%20($39)" target="_blank" rel="noopener">Request Indie License ($39)</a>
+        </div>
+        <div class="tier featured">
+          <div>
+            <div class="eyebrow">Team / Agency Extended</div>
+            <div class="tier-price">$99 <small>one-time</small></div>
+            <ul>
+              <li>Unlimited developer seats &amp; unlimited commercial / client deployments</li>
+              <li>Full white-label rebranding across PlaygroundSource &amp; Server</li>
+              <li>Multi-product entitlement &amp; key-rotation governance ready</li>
+              <li>Docker Compose + CI-ready <code>npm test</code> &amp; <code>npm run eval</code></li>
+              <li>Zero recurring royalties or telemetry lock-in</li>
+            </ul>
+          </div>
+          <a class="btn btn-gold" href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=LicenseVault%20Pro%20Team%20Extended%20Checkout%20Request&amp;body=Tier:%20Team%20Extended%20($99)" target="_blank" rel="noopener">Request Team Extended ($99)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>LicenseVault Pro v1.0.0 &bull; Zero-Dependency Offline Ed25519 Licensing &amp; 4-Provider Webhook Kit</footer>
+  </div>
+</body>
+</html>
