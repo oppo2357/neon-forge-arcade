@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PayWall402 Pro — x402 V2 HTTP Payment Paywall & Security Eval Studio</title>
+    <script type="module" crossorigin src="./assets/index-CgAHAXj_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-b8adSYcI.css">
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card hero">
+        <div>
+          <div class="eyebrow">ZERO-DEPENDENCY TYPESCRIPT · X402 V2 CAIP-2 SPEC</div>
+          <h1>PayWall402 Pro</h1>
+          <p>
+            Hardened Node.js 20+ &amp; Web Fetch TypeScript boilerplate for
+            <strong>HTTP 402 Payment Required</strong> stablecoin paywalls — with atomic
+            EIP-3009 nonce locking, race-condition defense, canonical resource binding,
+            AI agent <code>BudgetGuard</code>, anchored SHA-256 receipts, and a
+            <strong>16-vector adversarial security eval harness</strong>.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <strong>0</strong>
+              <span>Runtime Deps</span>
+            </div>
+            <div class="stat">
+              <strong>x402 V2</strong>
+              <span>CAIP-2 Headers</span>
+            </div>
+            <div class="stat">
+              <strong>16 / 16</strong>
+              <span>Security Evals</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#studio">Test Live Paywall ↓</a>
+            <a class="btn btn-gold" href="#pricing">Commercial Kit ($49 / $129)</a>
+          </div>
+        </div>
+        <img
+          class="hero-art"
+          src="./paywall402-hero.webp"
+          alt="PayWall402 Pro isometric cryptographic payment gate"
+          width="1280"
+          height="720"
+        />
+      </section>
+
+      <section class="card" id="studio">
+        <div class="eyebrow">LOCAL IN-BROWSER ENGINE SIMULATION (EXACT X402 V2 WIRE PROTOCOL)</div>
+        <h2>Interactive HTTP 402 Paywall &amp; Attack Simulator</h2>
+
+        <div class="balance-strip">
+          <span>Demo Payer (Base USDC): <strong id="bal-payer">$100.000000</strong></span>
+          <span>Merchant Treasury: <strong id="bal-merchant">$0.000000</strong></span>
+          <span>Settled Nonces Locked: <strong id="nonce-count">0</strong></span>
+          <span>Last HTTP Status: <strong id="http-status">—</strong></span>
+        </div>
+
+        <div class="preset-bar">
+          <button class="btn-pill active" id="btn-unpaid">1. Unpaid GET /quote (402)</button>
+          <button class="btn-pill" id="btn-valid">2. Sign &amp; Settle $0.01 (200 OK)</button>
+          <button class="btn-pill attack" id="btn-replay">3. Replay Attack (Free Shopping)</button>
+          <button class="btn-pill attack" id="btn-race">4. Concurrent Race (×3 Parallel)</button>
+          <button class="btn-pill attack" id="btn-hijack">5. Resource Hijack ($0.01 → $5)</button>
+          <button class="btn-pill attack" id="btn-underpay">6. Underpay (9999 &lt; 10000)</button>
+          <button class="btn-pill attack" id="btn-drain">7. AI Agent $500 Drain Guard</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="code-label">
+              <span>Wire Header &amp; Request Payload</span>
+              <span id="req-badge" class="badge badge-warn">READY</span>
+            </div>
+            <pre class="box" id="req-view"></pre>
+          </div>
+          <div>
+            <div class="code-label">
+              <span>Paywall Response &amp; Decoded x402 V2 Header</span>
+              <span id="res-badge" class="badge badge-pass">WAIT</span>
+            </div>
+            <pre class="box" id="res-view"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="evals">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">AUTOMATED PROTOCOL &amp; SECURITY REGRESSION</div>
+            <h2>16-Vector Adversarial Eval Harness</h2>
+          </div>
+          <div class="cta-row">
+            <span id="eval-summary-badge" class="badge badge-pass">16/16 PASSED</span>
+            <button class="btn btn-primary" id="btn-run-evals">Run All 16 Adversarial Evals</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Adversarial Vector</th>
+                <th>Status</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="eval-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="audit">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">CRYPTOGRAPHIC INTEGRITY</div>
+            <h2>Anchored SHA-256 Settlement Receipt Chain</h2>
+          </div>
+          <div class="cta-row">
+            <span id="chain-badge" class="badge badge-pass">Chain Verified</span>
+            <button class="btn btn-ghost" id="btn-verify-chain">Verify Hash Chain</button>
+          </div>
+        </div>
+        <pre class="box" id="audit-view"></pre>
+      </section>
+
+      <section class="card" id="pricing">
+        <div class="eyebrow">COMMERCIAL SOURCE KIT · DIRECT-SALE &amp; ENVATO READY</div>
+        <h2>Commercial License Tiers</h2>
+        <p style="color: var(--muted); margin-top: 0; font-size: 14px">
+          Includes full zero-dependency TypeScript <code>Server/</code> (Node HTTP + Web Fetch
+          Edge adapter + Facilitator client + locked <code>package-lock.json</code> + Docker +
+          16-vector CLI eval harness + Node tests), pre-built interactive <code>Playground/</code>,
+          and offline <code>Documentation/index.html</code>. Direct storefront checkout links are
+          being published; use the request buttons below to open a checkout request issue.
+        </p>
+        <div class="tiers">
+          <div class="tier">
+            <div>
+              <div class="eyebrow" style="color: var(--cyan)">INDIE / SOLO DEVELOPER</div>
+              <div class="tier-price" style="color: var(--cyan)">
+                $49 <small>one-time</small>
+              </div>
+              <ul>
+                <li>Full zero-dependency TypeScript x402 V2 paywall &amp; AgentBudgetGuard source</li>
+                <li>Node 20+ HTTP server + Cloudflare/Deno/Bun Web Fetch adapter + Dockerfile</li>
+                <li>16-vector CLI &amp; browser adversarial security eval harness</li>
+                <li>Deploy across 1 commercial API, SaaS, or MCP monetization service</li>
+              </ul>
+            </div>
+            <a
+              class="btn btn-primary"
+              href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Checkout+Request:+PayWall402+Pro+Indie+License+($49)"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Request Indie Checkout Link ($49) →</a
+            >
+          </div>
+          <div class="tier featured">
+            <div>
+              <div class="eyebrow" style="color: var(--gold)">TEAM / AGENCY EXTENDED</div>
+              <div class="tier-price" style="color: var(--gold)">
+                $129 <small>one-time</small>
+              </div>
+              <ul>
+                <li>Everything in Indie License, plus:</li>
+                <li>Unlimited commercial APIs, MCP paywalls &amp; client deployments</li>
+                <li>Unlimited developer seats within your organization or agency</li>
+                <li>White-label rights for the interactive x402 Browser Inspector</li>
+              </ul>
+            </div>
+            <a
+              class="btn btn-gold"
+              href="https://github.com/oppo2357/neon-forge-arcade/issues/new?title=Checkout+Request:+PayWall402+Pro+Team+License+($129)"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Request Team Checkout Link ($129) →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        PayWall402 Pro v1.0.0 · 100% Pure TypeScript · Zero Runtime Dependencies · x402 V2 CAIP-2 Spec
+      </footer>
+    </main>
+  </body>
+</html>
