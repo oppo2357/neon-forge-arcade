@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+    <title>Embed Probe | 4/4 passed</title>
+    <style>
+    *{box-sizing:border-box} body{margin:36px auto;padding:0 18px;max-width:1060px;
+    font:15px/1.5 system-ui,sans-serif;background:#f3f4f1;color:#202e2b}
+    h1{letter-spacing:-.04em;margin:0;font-size:clamp(27px,4vw,42px)} p{color:#50615d}
+    main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    @media(max-width:720px){main{grid-template-columns:1fr}}
+    article{background:white;border:1px solid #d4dcd7;padding:16px;border-radius:12px}
+    header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:17px}
+    nav a{color:#00573c} article:target{outline:3px solid #00573c;scroll-margin-top:20px}
+    .Incomplete{background:#fff1c4;color:#644100}
+    b{font-size:13px;padding:3px 12px;border-radius:20px}
+    .Pass{background:#d7f2e5;color:#00573c}.Fail{background:#ffe0d5;color:#8c2410}
+    img{display:block;max-width:100%;margin:16px auto;border:1px solid #d4dcd7}
+    footer{border-top:1px solid #e5eae6;padding-top:10px;font-size:14px}
+    code{overflow-wrap:anywhere}</style>
+    <nav><a href="../report.html">← All frame sizes</a></nav><h1>Embed Probe &nbsp; 4/4 passed</h1>
+    <p>chromium 149.0.7827.55 &nbsp;·&nbsp; 390 × 260 px
+    &nbsp;·&nbsp; Parent direction × iframe origin<br>
+    Checks include body visible · click · visible result · child LTR</p>
+    <p><strong>Each passing case required a visible result.</strong> Compare the images manually. A blocked storage read
+    (SecurityError) is expected in the opaque frames.</p>
+    <main><article id="ltr-writable">
+          <header><strong>LTR / writable</strong>
+          <b class="Pass">Pass</b></header>
+          <img src="ltr-writable.png" alt="Captured widget">
+          <p>Storage <strong>ok</strong> &nbsp; Child
+          <strong>ltr</strong> &nbsp; Overflow
+          <strong>0 px</strong></p>
+          <footer>All configured checks passed</footer></article><article id="ltr-opaque">
+          <header><strong>LTR / opaque</strong>
+          <b class="Pass">Pass</b></header>
+          <img src="ltr-opaque.png" alt="Captured widget">
+          <p>Storage <strong>SecurityError (expected)</strong> &nbsp; Child
+          <strong>ltr</strong> &nbsp; Overflow
+          <strong>0 px</strong></p>
+          <footer>All configured checks passed</footer></article><article id="rtl-writable">
+          <header><strong>RTL / writable</strong>
+          <b class="Pass">Pass</b></header>
+          <img src="rtl-writable.png" alt="Captured widget">
+          <p>Storage <strong>ok</strong> &nbsp; Child
+          <strong>ltr</strong> &nbsp; Overflow
+          <strong>0 px</strong></p>
+          <footer>All configured checks passed</footer></article><article id="rtl-opaque">
+          <header><strong>RTL / opaque</strong>
+          <b class="Pass">Pass</b></header>
+          <img src="rtl-opaque.png" alt="Captured widget">
+          <p>Storage <strong>SecurityError (expected)</strong> &nbsp; Child
+          <strong>ltr</strong> &nbsp; Overflow
+          <strong>0 px</strong></p>
+          <footer>All configured checks passed</footer></article></main>
+    <p>Only the configured checks count toward a pass. Playwright 1.61.0.</p>
+    <p>Input SHA-256 &nbsp; <code>a7341e571bb56b1e3b8d3a5add73eb1bdba1218d30f5b1ddb4c6613f801d468d</code></p></html>
